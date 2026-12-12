@@ -35,6 +35,7 @@ __export(index_exports, {
   Badge: () => Badge,
   Button: () => Button,
   CAMADAS_CONTEUDO: () => CAMADAS_CONTEUDO,
+  CHECKLIST_CAMPOS: () => CHECKLIST_CAMPOS,
   Card: () => Card,
   CardAction: () => CardAction,
   CardContent: () => CardContent,
@@ -57,6 +58,7 @@ __export(index_exports, {
   GUIA_CAMPOS: () => GUIA_CAMPOS,
   Input: () => Input,
   Label: () => Label,
+  MANUAL_PREENCHIMENTO_URL: () => MANUAL_PREENCHIMENTO_URL,
   Popover: () => Popover,
   PopoverContent: () => PopoverContent,
   PopoverTrigger: () => PopoverTrigger,
@@ -88,6 +90,7 @@ __export(index_exports, {
   badgeVariants: () => badgeVariants,
   buttonVariants: () => buttonVariants,
   cn: () => cn,
+  linkDoManual: () => linkDoManual,
   tabsListVariants: () => tabsListVariants,
   toast: () => import_sonner.toast
 });
@@ -493,7 +496,7 @@ var GUIA_CAMPOS = {
     subtitulo: "Quem \xE9 este p\xFAblico",
     camada: "publico",
     vai: "Fatos sobre o neg\xF3cio, quem l\xEA a mensagem e situa\xE7\xF5es reais da rotina. Num p\xFAblico geral, s\xF3 situa\xE7\xF5es que valem para todo ramo.",
-    naoVai: "Argumento de produto, regra de campanha ou vocabul\xE1rio (vai no Tom).",
+    naoVai: "Argumento de produto, regra de campanha, vocabul\xE1rio (vai no Tom) e pesquisa ou estimativa (vai em Docs).",
     bom: "Lojas de bairro com at\xE9 3 funcion\xE1rios; o dono atende no balc\xE3o. Rotina: movimento forte no fim de semana, fechamento do caixa \xE0 noite.",
     ruim: "Mostre que o novo app resolve o fechamento do caixa.",
     porqueRuim: "\xC9 argumento de uma campanha. Quando ela acabar, o p\xFAblico continua dizendo isso."
@@ -513,7 +516,7 @@ var GUIA_CAMPOS = {
     subtitulo: "O que este p\xFAblico quer resolver",
     camada: "publico",
     vai: "A vontade ou o problema do p\xFAblico, em uma ou duas frases. Vale para qualquer campanha.",
-    naoVai: "Oferta, produto ou meta de campanha (vai no Objetivo).",
+    naoVai: "Lista de produtos, a\xE7\xF5es (\u201Cproduto \u2192 a\xE7\xE3o\u201D) ou meta de campanha (vai no Objetivo).",
     bom: "Gastar menos tempo com o caixa e mais com o cliente.",
     ruim: "Ativar o cashback de novembro.",
     porqueRuim: "\xC9 a meta de uma campanha, n\xE3o o que o p\xFAblico quer."
@@ -524,7 +527,7 @@ var GUIA_CAMPOS = {
     camada: "momento",
     vai: "Em que momento o cliente est\xE1 (nunca usou, usa pouco, vai cancelar) e o que a pe\xE7a faz nele. Vale para qualquer produto e qualquer p\xFAblico.",
     naoVai: "Tom ou vocabul\xE1rio de um p\xFAblico (vai no Brand System).",
-    bom: "Primeiro uso: o cliente tem o recurso e nunca usou. A pe\xE7a mostra a primeira situa\xE7\xE3o em que vale usar.",
+    bom: "Primeiro uso: a pessoa tem o recurso e nunca usou. A pe\xE7a mostra um primeiro passo curto e concreto.",
     ruim: "Primeiro uso: fale com o gestor, sem \u201Cpra voc\xEA\u201D.",
     porqueRuim: "\xC9 tratamento de um p\xFAblico. Aqui, chega em todos os p\xFAblicos que usam o preset."
   },
@@ -532,19 +535,19 @@ var GUIA_CAMPOS = {
     titulo: "Argumento",
     subtitulo: "A linha de racioc\xEDnio neste momento",
     camada: "momento",
-    vai: "Como a pe\xE7a convence neste momento, de um jeito que sirva para qualquer produto.",
-    naoVai: "Dados de um produto espec\xEDfico (v\xE3o no Overview da campanha).",
-    bom: "Mostrar o benef\xEDcio numa situa\xE7\xE3o concreta da rotina.",
-    ruim: "Falar do cashback de 1% do conversor.",
-    porqueRuim: "\xC9 dado de um produto. Na pr\xF3xima campanha, a IA repete o cashback."
+    vai: "O papel da pe\xE7a neste momento, de um jeito que sirva para qualquer produto. Se o caminho muda para quem j\xE1 \xE9 cliente e para quem ainda n\xE3o \xE9, crie um Argumento para cada.",
+    naoVai: "Dados de um produto (v\xEAm do Brand System) ou de uma campanha (v\xE3o no Overview).",
+    bom: "Complementaridade: para quem j\xE1 \xE9 cliente, partir do que ele j\xE1 tem e mostrar o que outra solu\xE7\xE3o acrescenta.",
+    ruim: "Falar do lembrete por SMS do AgendaF\xE1cil.",
+    porqueRuim: "\xC9 fato de um produto. Na pr\xF3xima campanha, com outro produto, a IA repete o SMS."
   },
   condicoes: {
     titulo: "Condi\xE7\xF5es exclusivas",
     subtitulo: "Exce\xE7\xF5es que valem s\xF3 aqui",
     camada: "momento",
-    vai: "Uma exce\xE7\xE3o que vale s\xF3 para as campanhas deste preset.",
-    naoVai: "Regra permanente de um p\xFAblico (vai no Tom) ou da marca (vai em Do\u2019s e Don\u2019ts).",
-    bom: "N\xE3o citar a taxa promocional: ainda n\xE3o foi aprovada.",
+    vai: "Uma exce\xE7\xE3o que vale s\xF3 para as campanhas deste preset, como uma condi\xE7\xE3o diferente da condi\xE7\xE3o fixa do produto. Em geral entra pelo aviso de diverg\xEAncia (\u201Cvale s\xF3 para esta campanha\u201D).",
+    naoVai: "Regra permanente de um p\xFAblico (vai no Tom), da marca (vai em Do\u2019s e Don\u2019ts) ou condi\xE7\xE3o que vale sempre (vai no produto).",
+    bom: "Nesta r\xE9gua, a primeira mensalidade sai por R$ 9,90.",
     ruim: "Para empresas maiores, evite \u201Cpra voc\xEA\u201D.",
     porqueRuim: "\xC9 regra de um p\xFAblico. Aqui, atinge todo p\xFAblico que usa o preset."
   },
@@ -552,69 +555,73 @@ var GUIA_CAMPOS = {
     titulo: "Overview",
     subtitulo: "O que h\xE1 de novo nesta campanha",
     camada: "campanha",
-    vai: "O produto ou fato da campanha, para quem est\xE1 dispon\xEDvel, condi\xE7\xF5es e mec\xE2nica.",
-    naoVai: "Quem \xE9 o p\xFAblico (vem do Brand System) e o momento, como Primeiro uso (vem do preset).",
-    bom: "Conversor de moedas na maquininha: sem custo, dispon\xEDvel para quem tem o modelo X; 1% de cashback nas transa\xE7\xF5es eleg\xEDveis.",
-    ruim: "P\xFAblico de empresas maiores, em primeiro uso, que precisa ser incentivado.",
-    porqueRuim: "Repete o Perfil e o Contexto: a IA d\xE1 peso dobrado."
+    vai: "S\xF3 o que esta campanha traz de novo (lan\xE7amento, disponibilidade, promo\xE7\xE3o com prazo, mec\xE2nica e restri\xE7\xF5es desta a\xE7\xE3o) e qual benef\xEDcio abre a comunica\xE7\xE3o, em uma frase.",
+    naoVai: "A descri\xE7\xE3o e as condi\xE7\xF5es fixas do produto (v\xEAm do Brand System), a lista de caracter\xEDsticas (as que a pe\xE7a destaca v\xE3o no Foco de cada envio, em ordem), quem \xE9 o p\xFAblico (Brand System) e o momento, como Primeiro uso (preset).",
+    bom: "AgendaF\xE1cil chega para cl\xEDnicas do plano B\xE1sico; at\xE9 30/11, os 2 primeiros meses sem mensalidade. O lembrete autom\xE1tico ao paciente \xE9 o benef\xEDcio que abre a comunica\xE7\xE3o.",
+    ruim: "Caracter\xEDsticas a destacar: agenda online; lembrete por SMS; confirma\xE7\xE3o do paciente; relat\xF3rio de faltas; integra\xE7\xE3o com o prontu\xE1rio; app para o m\xE9dico.",
+    porqueRuim: "Seis itens no mesmo n\xEDvel, e nenhum diz qual vem primeiro: cada pe\xE7a escolhe um, e a campanha perde o fio."
   },
   objetivo: {
     titulo: "Objetivo",
     subtitulo: "A mudan\xE7a que a campanha quer causar",
     camada: "campanha",
-    vai: "O que deve mudar no comportamento do cliente e como saber se deu certo, em uma ou duas frases.",
-    naoVai: "A descri\xE7\xE3o do produto (j\xE1 est\xE1 no Overview).",
-    bom: "Fazer o cliente usar o conversor pela primeira vez em 30 dias. Medida: primeira transa\xE7\xE3o.",
-    ruim: "Apresentar o conversor de moedas e suas vantagens.",
-    porqueRuim: "Descreve o conte\xFAdo, n\xE3o a mudan\xE7a que se espera."
+    vai: "O que deve mudar no comportamento do cliente, ligado ao momento da jornada (descobrir que j\xE1 tem, usar pela primeira vez, voltar a usar), e como saber se deu certo, em uma ou duas frases.",
+    naoVai: "A descri\xE7\xE3o do produto ou a estrat\xE9gia do Overview.",
+    bom: "Fazer a cl\xEDnica descobrir que o AgendaF\xE1cil j\xE1 est\xE1 liberado e agendar a primeira consulta por ele em 30 dias. Medida: primeiro agendamento.",
+    ruim: "Apresentar o AgendaF\xE1cil e suas vantagens.",
+    porqueRuim: "Descreve o conte\xFAdo, n\xE3o a mudan\xE7a que se espera nem em que momento o cliente est\xE1."
   },
   foco: {
     titulo: "Foco da comunica\xE7\xE3o",
     subtitulo: "O que s\xF3 esta pe\xE7a tem",
     camada: "peca",
-    vai: "A ideia e o \xE2ngulo, a situa\xE7\xE3o da rotina escolhida e a frase que precisa sair igual (marcada como obrigat\xF3ria).",
-    naoVai: "Quem \xE9 o p\xFAblico, o momento (Contexto, Argumento) e o vocabul\xE1rio dele: j\xE1 chegam sozinhos.",
-    bom: "Situa\xE7\xE3o: evento na cidade. T\xEDtulo obrigat\xF3rio: \u201CChegou um cliente de fora?\u201D",
-    ruim: "Empresas maiores, evite \u201Cpra voc\xEA\u201D. \xC9 o primeiro uso, ent\xE3o incentive a usar.",
-    porqueRuim: "Repete o Tom do p\xFAblico e o Contexto do preset: a IA d\xE1 peso dobrado."
+    vai: "A ideia, o \xE2ngulo (o benef\xEDcio que abre a pe\xE7a), o que a pe\xE7a precisa provar, os destaques em ordem (at\xE9 3), o CTA e a frase que precisa sair igual (marcada como obrigat\xF3ria). Situa\xE7\xE3o da rotina s\xF3 quando ela \xE9 o \xE2ngulo da pe\xE7a: sem pedido, a IA n\xE3o cria cena.",
+    naoVai: "Quem \xE9 o p\xFAblico, o momento (Contexto, Argumento) e o vocabul\xE1rio dele: j\xE1 chegam sozinhos. Uma cena ou situa\xE7\xE3o que n\xE3o \xE9 o \xE2ngulo da pe\xE7a.",
+    bom: "Ideia: o lembrete autom\xE1tico reduz as faltas. \xC2ngulo: o paciente confirma sozinho, sem a recep\xE7\xE3o ligar. O que provar: \xE9 s\xF3 ativar na agenda. Destaques, em ordem: lembrete por SMS; confirma\xE7\xE3o pelo paciente. CTA: Ativar o lembrete.",
+    ruim: "Ideia: o AgendaF\xE1cil ajuda a cl\xEDnica. Situa\xE7\xE3o: a recep\xE7\xE3o cheia na segunda-feira.",
+    porqueRuim: "N\xE3o diz qual benef\xEDcio vem primeiro nem o que provar, e a situa\xE7\xE3o vira uma cena que ningu\xE9m pediu."
   },
   produtoResumo: {
     titulo: "O que \xE9",
     subtitulo: "O produto em uma ou duas frases",
     camada: "produto",
     vai: "O que \xE9 e que problema resolve. \xC9 a linha que a IA usa quando o cat\xE1logo \xE9 grande.",
-    naoVai: "Pre\xE7o, taxa ou prazo (v\xE3o no Overview). Frase de venda ou chamada para a\xE7\xE3o (vai no Foco).",
-    bom: "Recurso da maquininha que deixa o cliente estrangeiro pagar na moeda dele, enquanto o lojista recebe em reais.",
+    naoVai: "Pre\xE7o, taxa ou prazo (v\xE3o em Condi\xE7\xF5es comerciais ou no Overview). Frase de venda ou chamada para a\xE7\xE3o (vai no Foco).",
+    bom: "Aplicativo que agenda consultas e lembra o paciente no dia anterior.",
+    bom2: "Mochila imperme\xE1vel para levar notebook de at\xE9 15 polegadas.",
     ruim: "A solu\xE7\xE3o perfeita para turbinar o seu neg\xF3cio!",
     porqueRuim: "N\xE3o diz o que o produto \xE9, e a IA leva o tom de venda para todas as pe\xE7as."
   },
   produtoComoFunciona: {
-    titulo: "Como funciona",
-    subtitulo: "Recursos e funcionamento",
+    titulo: "O que tem e o que faz",
+    subtitulo: "Os fatos do produto",
     camada: "produto",
-    vai: "Um recurso ou fato por linha: o que faz, como faz, o que aceita.",
-    naoVai: "Benef\xEDcio para o cliente (vai em Benef\xEDcios). Passo a passo (vai em Como usar).",
-    bom: "Identifica o cart\xE3o estrangeiro e oferece pagar na moeda de origem.",
-    ruim: "Mais agilidade e praticidade no seu dia a dia.",
-    porqueRuim: "\xC9 benef\xEDcio gen\xE9rico, n\xE3o funcionamento. N\xE3o ajuda a IA a explicar o produto."
+    vai: "Um fato por linha: o que o produto tem, o que faz e como opera. Especifica\xE7\xF5es entram aqui (medidas, capacidade, material, acabamento, recursos).",
+    naoVai: "O que o cliente ganha (vai em Benef\xEDcios). O que o cliente faz (vai em Como usar). Pre\xE7o e prazo (v\xE3o em Condi\xE7\xF5es comerciais).",
+    bom: "Envia lembrete por SMS 24 horas antes da consulta.",
+    bom2: "Tecido imperme\xE1vel, compartimento acolchoado, 25 litros.",
+    ruim: "Mais praticidade no seu dia a dia.",
+    porqueRuim: "\xC9 benef\xEDcio gen\xE9rico, n\xE3o um fato do produto. N\xE3o ajuda a IA a explicar o que ele \xE9."
   },
   produtoParaQuem: {
     titulo: "Para quem e requisitos",
     subtitulo: "Quem pode usar e o que precisa ter",
     camada: "produto",
-    vai: "Quem pode usar, equipamento ou conta necess\xE1ria, bandeiras e modalidades, quem mais usa.",
-    naoVai: "Pre\xE7o, taxa, cashback, isen\xE7\xE3o e prazo: mudam por a\xE7\xE3o e v\xE3o no Overview da campanha.",
-    bom: "Cart\xF5es Visa e Mastercard, no d\xE9bito e no cr\xE9dito \xE0 vista.",
-    ruim: "Cashback de 1% pago no 2\xBA dia \xFAtil.",
-    porqueRuim: "Se a condi\xE7\xE3o muda, todas as campanhas seguintes levam o n\xFAmero velho."
+    vai: "Quem pode usar, equipamento, conta ou instala\xE7\xE3o necess\xE1ria, compatibilidade, quem mais usa.",
+    naoVai: "Pre\xE7o, taxa, cashback, isen\xE7\xE3o e prazo: v\xE3o em Condi\xE7\xF5es comerciais, se forem fixos, ou no Overview da campanha.",
+    bom: "Cl\xEDnicas com agenda on-line ativa.",
+    bom2: "Notebooks de at\xE9 15 polegadas.",
+    ruim: "Frete gr\xE1tis nas compras acima de R$ 200.",
+    porqueRuim: "\xC9 condi\xE7\xE3o comercial. Aqui, a IA trata como requisito e repete em toda campanha."
   },
   produtoComoUsar: {
     titulo: "Como usar",
     subtitulo: "O passo a passo para come\xE7ar",
     camada: "produto",
-    vai: "Um passo por linha, na ordem. N\xE3o precisa numerar: o sistema numera.",
-    naoVai: "Passos de uma a\xE7\xE3o espec\xEDfica, como participar de uma promo\xE7\xE3o (v\xE3o no Overview).",
-    bom: "Inicie a venda normalmente e informe o valor.",
+    vai: "Um passo por linha, na ordem: o que o cliente faz. N\xE3o precisa numerar: o sistema numera.",
+    naoVai: "Passos de uma a\xE7\xE3o espec\xEDfica, como participar de uma promo\xE7\xE3o (v\xE3o no Overview). Ganho ou condi\xE7\xE3o no meio do passo.",
+    bom: "Cadastre o paciente com o n\xFAmero do celular.",
+    bom2: "Abra o z\xEDper lateral e encaixe o notebook no compartimento.",
     ruim: "Baixe agora o app e aproveite!",
     porqueRuim: "\xC9 chamada para a\xE7\xE3o, n\xE3o um passo. O CTA de cada pe\xE7a vem do briefing."
   },
@@ -624,8 +631,9 @@ var GUIA_CAMPOS = {
     camada: "produto",
     vai: "Um ganho concreto por linha, que vale em qualquer campanha.",
     naoVai: "Frase de venda, promessa sem comprova\xE7\xE3o ou ganho de uma oferta com prazo.",
-    bom: "O cliente v\xEA o valor na moeda que conhece antes de pagar.",
-    ruim: "Venda muito mais com o melhor conversor do mercado.",
+    bom: "O paciente n\xE3o esquece a consulta.",
+    bom2: "O notebook chega seco mesmo com chuva.",
+    ruim: "O melhor do mercado, sem compara\xE7\xE3o.",
     porqueRuim: "Promessa sem comprova\xE7\xE3o e compara\xE7\xE3o: a marca n\xE3o pode usar."
   },
   produtoComoCitar: {
@@ -634,13 +642,186 @@ var GUIA_CAMPOS = {
     camada: "produto",
     vai: "Grafia do nome e regras de men\xE7\xE3o que valem sempre que o produto aparece.",
     naoVai: "Regras que valem para toda a marca (v\xE3o em Do\u2019s e Don\u2019ts).",
-    bom: "Pix \xE9 modalidade de pagamento, n\xE3o produto da marca.",
+    bom: "\u201CAgendaF\xE1cil\u201D, tudo junto, com A e F mai\xFAsculos.",
+    bom2: "Chamar de \u201Cmochila\u201D, nunca de \u201Cbolsa\u201D.",
     ruim: "Nunca use g\xEDrias.",
     porqueRuim: "Vale para toda a marca, n\xE3o s\xF3 para este produto."
+  },
+  produtoCondicoes: {
+    titulo: "Condi\xE7\xF5es comerciais",
+    subtitulo: "Pre\xE7o e regras que valem em toda campanha",
+    camada: "produto",
+    vai: "Pre\xE7o, mensalidade, taxa, cashback, prazo ou gratuidade que valem sempre. Com a op\xE7\xE3o marcada, o Briefing avisa quando a campanha trouxer outra condi\xE7\xE3o.",
+    naoVai: "Oferta de uma campanha s\xF3: vai no Overview. Se for uma exce\xE7\xE3o, registre como condi\xE7\xE3o do preset ao aparecer o aviso.",
+    bom: "Mensalidade de R$ 29,90, sem taxa de ades\xE3o.",
+    bom2: "Garantia de 2 anos contra defeito de fabrica\xE7\xE3o.",
+    ruim: "S\xF3 neste fim de semana: 20% de desconto.",
+    porqueRuim: "\xC9 oferta com prazo. Como condi\xE7\xE3o fixa, toda campanha seguinte daria aviso de diverg\xEAncia."
   }
 };
-function FieldHelp({ campo, manualHref, className }) {
+var CHECKLIST_CAMPOS = {
+  dosDonts: {
+    vai: [
+      "Grafia do nome da marca, palavras e express\xF5es proibidas para todos",
+      "Promessas que a marca nunca faz",
+      "Exce\xE7\xF5es da pr\xF3pria regra, quando existirem"
+    ],
+    naoVai: ["Tratamento ou vocabul\xE1rio de um p\xFAblico s\xF3 (vai no Tom dele)", "Regra que vale s\xF3 para uma campanha"]
+  },
+  perfil: {
+    vai: [
+      "Fatos sobre o neg\xF3cio e sobre quem l\xEA a mensagem",
+      "Situa\xE7\xF5es reais da rotina, uma por linha",
+      "Num p\xFAblico geral, s\xF3 situa\xE7\xF5es que valem para todo ramo"
+    ],
+    naoVai: [
+      "Argumento de produto ou regra de campanha",
+      "Vocabul\xE1rio e tratamento (v\xE3o no Tom)",
+      "Pesquisa, estimativas e notas internas (v\xE3o em Docs)"
+    ]
+  },
+  tom: {
+    vai: [
+      "Registro: consultivo, direto, leve\u2026",
+      "Tratamento: \u201Cvoc\xEA\u201D ou \u201Co neg\xF3cio\u201D",
+      "Palavras preferidas e evitadas por este p\xFAblico"
+    ],
+    naoVai: ["Frase pronta de campanha (vai no Foco)", "Proibi\xE7\xE3o de toda a marca (vai em Do\u2019s e Don\u2019ts)"]
+  },
+  gatilho: {
+    vai: ["A vontade ou o problema do p\xFAblico", "Uma ou duas frases, que valem em qualquer campanha"],
+    naoVai: ["Lista de produtos ou de a\xE7\xF5es (\u201Cproduto \u2192 a\xE7\xE3o\u201D)", "Meta de campanha (vai no Objetivo)"]
+  },
+  contexto: {
+    vai: [
+      "Em que momento o cliente est\xE1: nunca usou, usa pouco, vai cancelar",
+      "O que a pe\xE7a faz e o que evita nesse momento",
+      "A dire\xE7\xE3o da chamada para a\xE7\xE3o"
+    ],
+    naoVai: ["Fatos de um produto (v\xEAm do Brand System)", "Tom ou vocabul\xE1rio de um p\xFAblico (vai no Brand System)"]
+  },
+  argumento: {
+    vai: [
+      "O papel da pe\xE7a no momento, de um jeito que sirva para qualquer produto",
+      "Como ele se liga ao Argumento anterior",
+      "Um Argumento para quem j\xE1 \xE9 cliente e outro para quem ainda n\xE3o \xE9, quando o caminho muda"
+    ],
+    naoVai: [
+      "Texto pronto do argumento",
+      "Dado ou benef\xEDcio de um produto (vem do Brand System)",
+      "Fato de uma campanha (vai no Overview)"
+    ]
+  },
+  condicoes: {
+    vai: [
+      "Condi\xE7\xE3o diferente da condi\xE7\xE3o fixa de um produto, nesta r\xE9gua",
+      "Exce\xE7\xE3o aceita no aviso de diverg\xEAncia (\u201Cvale s\xF3 para esta campanha\u201D)"
+    ],
+    naoVai: [
+      "Condi\xE7\xE3o que vale sempre (vai em Condi\xE7\xF5es comerciais do produto)",
+      "Regra permanente de um p\xFAblico (vai no Tom) ou da marca (vai em Do\u2019s e Don\u2019ts)"
+    ]
+  },
+  overview: {
+    vai: [
+      "O fato novo: lan\xE7amento, disponibilidade, mudan\xE7a",
+      "Promo\xE7\xE3o com prazo e a mec\xE2nica dela",
+      "Restri\xE7\xF5es que s\xF3 existem nesta campanha",
+      "O benef\xEDcio que abre a comunica\xE7\xE3o, em uma frase"
+    ],
+    naoVai: [
+      "Descri\xE7\xE3o e condi\xE7\xF5es fixas do produto (v\xEAm do Brand System)",
+      "Lista de caracter\xEDsticas (vai no Foco de cada envio, em ordem)",
+      "Quem \xE9 o p\xFAblico (vem do Brand System)",
+      "O momento, como Primeiro uso (vem do preset)"
+    ]
+  },
+  objetivo: {
+    vai: [
+      "A mudan\xE7a esperada no comportamento do cliente: de onde para onde",
+      "Ligada ao momento: descobrir que j\xE1 tem, usar pela primeira vez, voltar a usar",
+      "Como medir se deu certo",
+      "Uma ou duas frases"
+    ],
+    naoVai: ["A descri\xE7\xE3o do produto ou a estrat\xE9gia do Overview", "Lista de fases"]
+  },
+  foco: {
+    vai: [
+      "A ideia e o \xE2ngulo: o benef\xEDcio que abre a pe\xE7a",
+      "O que a pe\xE7a precisa provar",
+      "Os destaques, em ordem, at\xE9 3",
+      "O CTA e a frase que precisa sair igual, marcada como obrigat\xF3ria"
+    ],
+    naoVai: [
+      "Quem \xE9 o p\xFAblico e o vocabul\xE1rio dele (j\xE1 chegam sozinhos)",
+      "O momento: Contexto e Argumento (j\xE1 chegam do preset)",
+      "Uma cena ou situa\xE7\xE3o da rotina que n\xE3o \xE9 o \xE2ngulo da pe\xE7a",
+      "Situa\xE7\xE3o de um ramo num envio para o p\xFAblico geral"
+    ]
+  },
+  produtoResumo: {
+    vai: ["O que o produto \xE9", "Que problema resolve", "Uma ou duas frases"],
+    naoVai: [
+      "Pre\xE7o, taxa ou prazo (v\xE3o em Condi\xE7\xF5es comerciais ou no Overview)",
+      "Frase de venda ou chamada para a\xE7\xE3o (vai no Foco)"
+    ]
+  },
+  produtoComoFunciona: {
+    vai: [
+      "Um fato por linha: o que tem, o que faz, como opera",
+      "Especifica\xE7\xF5es: medidas, capacidade, material, acabamento, recursos"
+    ],
+    naoVai: [
+      "O que o cliente ganha (vai em Benef\xEDcios)",
+      "O que o cliente faz (vai em Como usar)",
+      "Pre\xE7o e prazo (v\xE3o em Condi\xE7\xF5es comerciais)"
+    ]
+  },
+  produtoParaQuem: {
+    vai: [
+      "Quem pode usar",
+      "Equipamento, conta ou instala\xE7\xE3o necess\xE1ria",
+      "Compatibilidade, voltagem, dimens\xF5es, superf\xEDcie indicada"
+    ],
+    naoVai: [
+      "Pre\xE7o, taxa, cashback, isen\xE7\xE3o e prazo (v\xE3o em Condi\xE7\xF5es comerciais)",
+      "O p\xFAblico de uma campanha (vem do P\xFAblico-alvo)"
+    ]
+  },
+  produtoComoUsar: {
+    vai: ["Um passo por linha, na ordem", "O que o cliente faz para come\xE7ar", "Sem numerar: o sistema numera"],
+    naoVai: [
+      "Chamada para a\xE7\xE3o (\u201CBaixe agora\u201D)",
+      "Passos para participar de uma promo\xE7\xE3o (v\xE3o no Overview)",
+      "Ganho ou condi\xE7\xE3o no meio de um passo"
+    ]
+  },
+  produtoBeneficios: {
+    vai: ["Um ganho concreto por linha", "Ganho que vale em qualquer campanha"],
+    naoVai: ["Frase de venda ou promessa sem comprova\xE7\xE3o", "Ganho de uma oferta com prazo (vai no Overview)"]
+  },
+  produtoComoCitar: {
+    vai: ["Grafia do nome", "Como chamar e como n\xE3o chamar o produto", "Regras de men\xE7\xE3o que valem sempre que ele aparece"],
+    naoVai: ["Regra que vale para toda a marca (vai em Do\u2019s e Don\u2019ts)"]
+  },
+  produtoCondicoes: {
+    vai: [
+      "Pre\xE7o, mensalidade, taxa, cashback, garantia ou gratuidade que valem sempre",
+      "Marque \u201Ccondi\xE7\xF5es fixas\u201D para elas entrarem na descri\xE7\xE3o e o Briefing avisar quando a campanha trouxer outra"
+    ],
+    naoVai: [
+      "Oferta com prazo de uma campanha (vai no Overview)",
+      "Exce\xE7\xE3o de uma r\xE9gua (vira condi\xE7\xE3o do preset pelo aviso de diverg\xEAncia)"
+    ]
+  }
+};
+var MANUAL_PREENCHIMENTO_URL = "https://saicreativesystem.vercel.app/manual";
+function linkDoManual(campo) {
+  return `${MANUAL_PREENCHIMENTO_URL}#${campo}`;
+}
+function FieldHelp({ campo, manualHref, exemploDaMarca, className }) {
   const guia = GUIA_CAMPOS[campo];
+  const href = manualHref === false ? null : manualHref ?? linkDoManual(campo);
   const camada = CAMADAS_CONTEUDO.find((c) => c.id === guia.camada);
   return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(import_popover.Popover.Root, { children: [
     /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
@@ -705,11 +886,23 @@ function FieldHelp({ campo, manualHref, className }) {
             ] })
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "mt-3 flex flex-col gap-2 text-xs leading-relaxed", children: [
+            exemploDaMarca && /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "rounded-lg border border-primary/30 bg-primary/5 px-3 py-2", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "text-[10px] font-bold uppercase tracking-wide text-primary", children: [
+                "Exemplo da marca \xB7 ",
+                exemploDaMarca.origem
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "whitespace-pre-line", children: exemploDaMarca.texto })
+            ] }),
             /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "rounded-lg border border-teal-200 bg-teal-50 px-3 py-2 dark:border-teal-900 dark:bg-teal-950/40", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "text-[10px] font-bold uppercase tracking-wide text-teal-800 dark:text-teal-400", children: "Bom exemplo" }),
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "text-[10px] font-bold uppercase tracking-wide text-teal-800 dark:text-teal-400", children: guia.bom2 ? "Bons exemplos" : "Bom exemplo" }),
               /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("p", { children: [
                 "\u201C",
                 guia.bom,
+                "\u201D"
+              ] }),
+              guia.bom2 && /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("p", { className: "mt-1", children: [
+                "\u201C",
+                guia.bom2,
                 "\u201D"
               ] })
             ] }),
@@ -728,7 +921,8 @@ function FieldHelp({ campo, manualHref, className }) {
               "Na d\xFAvida: ",
               camada?.pergunta.toLowerCase()
             ] }),
-            manualHref && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("a", { href: manualHref, className: "shrink-0 font-semibold text-primary hover:underline", children: "Ver no manual \u2192" })
+            href && // Nova aba: quem está preenchendo não perde o que digitou.
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("a", { href, target: "_blank", rel: "noopener noreferrer", className: "shrink-0 font-semibold text-primary hover:underline", children: "Ver no manual \u2192" })
           ] })
         ]
       }
@@ -1485,6 +1679,7 @@ function ThemeProvider({ children, ...props }) {
   Badge,
   Button,
   CAMADAS_CONTEUDO,
+  CHECKLIST_CAMPOS,
   Card,
   CardAction,
   CardContent,
@@ -1507,6 +1702,7 @@ function ThemeProvider({ children, ...props }) {
   GUIA_CAMPOS,
   Input,
   Label,
+  MANUAL_PREENCHIMENTO_URL,
   Popover,
   PopoverContent,
   PopoverTrigger,
@@ -1538,6 +1734,7 @@ function ThemeProvider({ children, ...props }) {
   badgeVariants,
   buttonVariants,
   cn,
+  linkDoManual,
   tabsListVariants,
   toast
 });

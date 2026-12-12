@@ -60,7 +60,7 @@ declare function DialogDescription({ className, ...props }: Dialog$1.Description
  *
  * O texto mora aqui (GUIA_CAMPOS) para o Brand System, o Briefing System e o
  * manual do Hub lerem da mesma fonte. Exemplos neutros de propósito: servem
- * para qualquer marca.
+ * para qualquer marca (o balão do produto mostra antes um exemplo da própria marca).
  */
 type CamadaConteudo = "marca" | "publico" | "momento" | "campanha" | "peca" | "produto";
 /**
@@ -79,6 +79,8 @@ interface GuiaCampo {
     vai: string;
     naoVai: string;
     bom: string;
+    /** Segundo exemplo bom, de outro tipo de produto (ex.: serviço × produto físico). */
+    bom2?: string;
     ruim: string;
     porqueRuim: string;
 }
@@ -190,6 +192,7 @@ declare const GUIA_CAMPOS: {
         vai: string;
         naoVai: string;
         bom: string;
+        bom2: string;
         ruim: string;
         porqueRuim: string;
     };
@@ -200,6 +203,7 @@ declare const GUIA_CAMPOS: {
         vai: string;
         naoVai: string;
         bom: string;
+        bom2: string;
         ruim: string;
         porqueRuim: string;
     };
@@ -210,6 +214,7 @@ declare const GUIA_CAMPOS: {
         vai: string;
         naoVai: string;
         bom: string;
+        bom2: string;
         ruim: string;
         porqueRuim: string;
     };
@@ -220,6 +225,7 @@ declare const GUIA_CAMPOS: {
         vai: string;
         naoVai: string;
         bom: string;
+        bom2: string;
         ruim: string;
         porqueRuim: string;
     };
@@ -230,6 +236,7 @@ declare const GUIA_CAMPOS: {
         vai: string;
         naoVai: string;
         bom: string;
+        bom2: string;
         ruim: string;
         porqueRuim: string;
     };
@@ -240,18 +247,47 @@ declare const GUIA_CAMPOS: {
         vai: string;
         naoVai: string;
         bom: string;
+        bom2: string;
+        ruim: string;
+        porqueRuim: string;
+    };
+    produtoCondicoes: {
+        titulo: string;
+        subtitulo: string;
+        camada: "produto";
+        vai: string;
+        naoVai: string;
+        bom: string;
+        bom2: string;
         ruim: string;
         porqueRuim: string;
     };
 };
 type CampoGuiaId = keyof typeof GUIA_CAMPOS;
+/**
+ * "Vai aqui / Não vai aqui" em itens, para o manual do Hub (checklist com ✓ e ✕).
+ * O balão segue com o texto corrido de GUIA_CAMPOS, que cabe melhor no espaço curto.
+ */
+declare const CHECKLIST_CAMPOS: Record<CampoGuiaId, {
+    vai: string[];
+    naoVai: string[];
+}>;
+/** Página do manual no Hub. Cada campo tem âncora com o próprio id (ex.: #overview). */
+declare const MANUAL_PREENCHIMENTO_URL = "https://saicreativesystem.vercel.app/manual";
+/** Endereço do campo no manual do Hub. */
+declare function linkDoManual(campo: CampoGuiaId): string;
 interface FieldHelpProps {
     campo: CampoGuiaId;
-    /** Link "Ver no manual". Sem ele, o link não aparece. */
-    manualHref?: string;
+    /** Link "Ver no manual". Padrão: o campo no manual do Hub; `false` esconde o link. */
+    manualHref?: string | false;
+    /** Exemplo real da própria marca (ex.: outro produto já validado). Aparece antes dos exemplos neutros. */
+    exemploDaMarca?: {
+        texto: string;
+        origem: string;
+    };
     className?: string;
 }
-declare function FieldHelp({ campo, manualHref, className }: FieldHelpProps): React$1.JSX.Element;
+declare function FieldHelp({ campo, manualHref, exemploDaMarca, className }: FieldHelpProps): React$1.JSX.Element;
 
 declare function Input({ className, type, ...props }: React$1.ComponentProps<"input">): React$1.JSX.Element;
 
@@ -478,4 +514,4 @@ declare function ThemeToggle({ className }: ThemeToggleProps): React$1.JSX.Eleme
 
 declare function cn(...inputs: ClassValue[]): string;
 
-export { AppSwitcher, type AppSwitcherProps, Badge, type BrandOption, Button, CAMADAS_CONTEUDO, type CamadaConteudo, type CampoGuiaId, Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle, Checkbox, Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogOverlay, DialogPortal, DialogTitle, DialogTrigger, FieldHelp, type FieldHelpProps, GUIA_CAMPOS, type GuiaCampo, Input, Label, Popover, PopoverContent, PopoverTrigger, Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectScrollDownButton, SelectScrollUpButton, SelectSeparator, SelectTrigger, SelectValue, Separator, SidebarBrandSelector, type SidebarBrandSelectorProps, type SidebarLinkComponent, SidebarNavItem, type SidebarNavItemProps, SidebarNavSection, type SidebarNavSectionProps, SidebarShell, type SidebarShellProps, SidebarUserFooter, type SidebarUserFooterProps, Skeleton, type SystemEntry, Tabs, TabsContent, TabsList, TabsTrigger, Textarea, ThemeProvider, ThemeToggle, type ThemeToggleProps, Toaster, badgeVariants, buttonVariants, cn, tabsListVariants };
+export { AppSwitcher, type AppSwitcherProps, Badge, type BrandOption, Button, CAMADAS_CONTEUDO, CHECKLIST_CAMPOS, type CamadaConteudo, type CampoGuiaId, Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle, Checkbox, Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogOverlay, DialogPortal, DialogTitle, DialogTrigger, FieldHelp, type FieldHelpProps, GUIA_CAMPOS, type GuiaCampo, Input, Label, MANUAL_PREENCHIMENTO_URL, Popover, PopoverContent, PopoverTrigger, Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectScrollDownButton, SelectScrollUpButton, SelectSeparator, SelectTrigger, SelectValue, Separator, SidebarBrandSelector, type SidebarBrandSelectorProps, type SidebarLinkComponent, SidebarNavItem, type SidebarNavItemProps, SidebarNavSection, type SidebarNavSectionProps, SidebarShell, type SidebarShellProps, SidebarUserFooter, type SidebarUserFooterProps, Skeleton, type SystemEntry, Tabs, TabsContent, TabsList, TabsTrigger, Textarea, ThemeProvider, ThemeToggle, type ThemeToggleProps, Toaster, badgeVariants, buttonVariants, cn, linkDoManual, tabsListVariants };
