@@ -54,6 +54,7 @@ function Badge({
 }
 
 // src/components/button.tsx
+import * as React from "react";
 import { Button as ButtonPrimitive } from "@base-ui/react/button";
 import { cva as cva2 } from "class-variance-authority";
 import { Loader2 } from "lucide-react";
@@ -87,6 +88,11 @@ var buttonVariants = cva2(
     }
   }
 );
+function ehBotaoNativo(render) {
+  if (render === void 0) return true;
+  if (React.isValidElement(render)) return render.type === "button";
+  return true;
+}
 function Button({
   className,
   variant = "default",
@@ -94,12 +100,16 @@ function Button({
   isLoading,
   disabled,
   children,
+  render,
+  nativeButton,
   ...props
 }) {
   return /* @__PURE__ */ jsxs(
     ButtonPrimitive,
     {
       "data-slot": "button",
+      render,
+      nativeButton: nativeButton ?? ehBotaoNativo(render),
       className: cn(buttonVariants({ variant, size, className })),
       disabled: disabled || isLoading,
       ...props,
@@ -909,14 +919,14 @@ function PopoverContent({
 }
 
 // src/components/select.tsx
-import * as React from "react";
+import * as React2 from "react";
 import { Select as SelectPrimitive } from "@base-ui/react/select";
 import { ChevronDownIcon, CheckIcon as CheckIcon2, ChevronUpIcon } from "lucide-react";
 import { jsx as jsx9, jsxs as jsxs4 } from "react/jsx-runtime";
 function itemsFromChildren(children) {
   const items = [];
-  React.Children.forEach(children, (child) => {
-    if (!React.isValidElement(child)) return;
+  React2.Children.forEach(children, (child) => {
+    if (!React2.isValidElement(child)) return;
     const props = child.props;
     if (props.value !== void 0 && (typeof props.children === "string" || typeof props.children === "number")) {
       items.push({ value: props.value, label: props.children });
@@ -929,7 +939,7 @@ function itemsFromChildren(children) {
   return items;
 }
 function Select({ children, ...props }) {
-  const items = React.useMemo(() => itemsFromChildren(children), [children]);
+  const items = React2.useMemo(() => itemsFromChildren(children), [children]);
   return /* @__PURE__ */ jsx9(SelectPrimitive.Root, { items, ...props, children });
 }
 function SelectGroup({ className, ...props }) {
@@ -1124,7 +1134,7 @@ function Separator({
       "data-slot": "separator",
       orientation,
       className: cn(
-        "shrink-0 bg-border data-horizontal:h-px data-horizontal:w-full data-vertical:w-px data-vertical:self-stretch",
+        "shrink-0 bg-border data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-full data-[orientation=vertical]:w-px data-[orientation=vertical]:self-stretch",
         className
       ),
       ...props
@@ -1222,7 +1232,7 @@ function AppSwitcher({
 }
 
 // src/components/sidebar-brand-selector.tsx
-import * as React2 from "react";
+import * as React3 from "react";
 import { jsx as jsx12, jsxs as jsxs6 } from "react/jsx-runtime";
 function ChevronDownIcon3({ className }) {
   return /* @__PURE__ */ jsx12("svg", { viewBox: "0 0 24 24", fill: "none", "aria-hidden": "true", className, children: /* @__PURE__ */ jsx12("path", { d: "M6 9l6 6 6-6", stroke: "currentColor", strokeWidth: "2", strokeLinecap: "round", strokeLinejoin: "round" }) });
@@ -1245,7 +1255,7 @@ function SidebarBrandSelector({
   renderBrandExtra,
   className
 }) {
-  const [open, setOpen] = React2.useState(false);
+  const [open, setOpen] = React3.useState(false);
   const selectedBrand = brands.find((brand) => brand.id === selectedBrandId);
   function handleSelect(id) {
     onSelect(id);
@@ -1358,14 +1368,14 @@ function SidebarShell({ children, footer, className }) {
 import { LogOut } from "lucide-react";
 
 // src/components/theme-toggle.tsx
-import * as React3 from "react";
+import * as React4 from "react";
 import { useTheme } from "next-themes";
 import { Moon, Sun } from "lucide-react";
 import { jsx as jsx15 } from "react/jsx-runtime";
 function ThemeToggle({ className }) {
   const { resolvedTheme, setTheme } = useTheme();
-  const [mounted, setMounted] = React3.useState(false);
-  React3.useEffect(() => setMounted(true), []);
+  const [mounted, setMounted] = React4.useState(false);
+  React4.useEffect(() => setMounted(true), []);
   if (!mounted) {
     return /* @__PURE__ */ jsx15(
       Button,
@@ -1490,9 +1500,9 @@ function Tabs({
     TabsPrimitive.Root,
     {
       "data-slot": "tabs",
-      "data-orientation": orientation,
+      orientation,
       className: cn(
-        "group/tabs flex gap-2 data-horizontal:flex-col",
+        "group/tabs flex gap-2 data-[orientation=horizontal]:flex-col",
         className
       ),
       ...props
@@ -1500,7 +1510,7 @@ function Tabs({
   );
 }
 var tabsListVariants = cva3(
-  "group/tabs-list inline-flex w-fit items-center justify-center rounded-lg p-[3px] text-muted-foreground group-data-horizontal/tabs:h-8 group-data-vertical/tabs:h-fit group-data-vertical/tabs:flex-col data-[variant=line]:rounded-none",
+  "group/tabs-list inline-flex w-fit items-center justify-center rounded-lg p-[3px] text-muted-foreground group-data-[orientation=horizontal]/tabs:h-8 group-data-[orientation=vertical]/tabs:h-fit group-data-[orientation=vertical]/tabs:flex-col data-[variant=line]:rounded-none",
   {
     variants: {
       variant: {
@@ -1534,10 +1544,10 @@ function TabsTrigger({ className, ...props }) {
     {
       "data-slot": "tabs-trigger",
       className: cn(
-        "relative inline-flex h-[calc(100%-1px)] flex-1 items-center justify-center gap-1.5 rounded-md border border-transparent px-1.5 py-0.5 text-sm font-medium whitespace-nowrap text-foreground/60 transition-all group-data-vertical/tabs:w-full group-data-vertical/tabs:justify-start hover:text-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-1 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 has-data-[icon=inline-end]:pr-1 has-data-[icon=inline-start]:pl-1 aria-disabled:pointer-events-none aria-disabled:opacity-50 dark:text-muted-foreground dark:hover:text-foreground group-data-[variant=default]/tabs-list:data-active:shadow-sm group-data-[variant=line]/tabs-list:data-active:shadow-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "relative inline-flex h-[calc(100%-1px)] flex-1 items-center justify-center gap-1.5 rounded-md border border-transparent px-1.5 py-0.5 text-sm font-medium whitespace-nowrap text-foreground/60 transition-all group-data-[orientation=vertical]/tabs:w-full group-data-[orientation=vertical]/tabs:justify-start hover:text-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-1 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 has-data-[icon=inline-end]:pr-1 has-data-[icon=inline-start]:pl-1 aria-disabled:pointer-events-none aria-disabled:opacity-50 dark:text-muted-foreground dark:hover:text-foreground group-data-[variant=default]/tabs-list:data-active:shadow-sm group-data-[variant=line]/tabs-list:data-active:shadow-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         "group-data-[variant=line]/tabs-list:bg-transparent group-data-[variant=line]/tabs-list:data-active:bg-transparent dark:group-data-[variant=line]/tabs-list:data-active:border-transparent dark:group-data-[variant=line]/tabs-list:data-active:bg-transparent",
         "data-active:bg-background data-active:text-foreground dark:data-active:border-input dark:data-active:bg-input/30 dark:data-active:text-foreground",
-        "after:absolute after:bg-foreground after:opacity-0 after:transition-opacity group-data-horizontal/tabs:after:inset-x-0 group-data-horizontal/tabs:after:bottom-[-5px] group-data-horizontal/tabs:after:h-0.5 group-data-vertical/tabs:after:inset-y-0 group-data-vertical/tabs:after:-right-1 group-data-vertical/tabs:after:w-0.5 group-data-[variant=line]/tabs-list:data-active:after:opacity-100",
+        "after:absolute after:bg-foreground after:opacity-0 after:transition-opacity group-data-[orientation=horizontal]/tabs:after:inset-x-0 group-data-[orientation=horizontal]/tabs:after:bottom-[-5px] group-data-[orientation=horizontal]/tabs:after:h-0.5 group-data-[orientation=vertical]/tabs:after:inset-y-0 group-data-[orientation=vertical]/tabs:after:-right-1 group-data-[orientation=vertical]/tabs:after:w-0.5 group-data-[variant=line]/tabs-list:data-active:after:opacity-100",
         className
       ),
       ...props

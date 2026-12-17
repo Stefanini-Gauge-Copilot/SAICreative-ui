@@ -23,7 +23,7 @@ declare const buttonVariants: (props?: ({
     variant?: "default" | "secondary" | "destructive" | "outline" | "ghost" | "link" | null | undefined;
     size?: "default" | "xs" | "sm" | "lg" | "icon" | "icon-xs" | "icon-sm" | "icon-lg" | null | undefined;
 } & class_variance_authority_types.ClassProp) | undefined) => string;
-declare function Button({ className, variant, size, isLoading, disabled, children, ...props }: Button$1.Props & VariantProps<typeof buttonVariants> & {
+declare function Button({ className, variant, size, isLoading, disabled, children, render, nativeButton, ...props }: Button$1.Props & VariantProps<typeof buttonVariants> & {
     isLoading?: boolean;
 }): React$1.JSX.Element;
 

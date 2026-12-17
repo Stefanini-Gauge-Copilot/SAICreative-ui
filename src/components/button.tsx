@@ -1,3 +1,4 @@
+import * as React from "react"
 import { Button as ButtonPrimitive } from "@base-ui/react/button"
 import { cva, type VariantProps } from "class-variance-authority"
 import { Loader2 } from "lucide-react"
@@ -41,6 +42,17 @@ const buttonVariants = cva(
   }
 )
 
+/**
+ * `render={<Link />}` ou `render={<a />}` não é um <button>: sem
+ * `nativeButton={false}` o Base UI avisa no console e põe atributos de botão
+ * num link. Quem não passa `nativeButton` recebe o valor certo pelo `render`.
+ */
+function ehBotaoNativo(render: ButtonPrimitive.Props["render"]): boolean {
+  if (render === undefined) return true
+  if (React.isValidElement(render)) return render.type === "button"
+  return true
+}
+
 function Button({
   className,
   variant = "default",
@@ -48,12 +60,16 @@ function Button({
   isLoading,
   disabled,
   children,
+  render,
+  nativeButton,
   ...props
 }: ButtonPrimitive.Props &
   VariantProps<typeof buttonVariants> & { isLoading?: boolean }) {
   return (
     <ButtonPrimitive
       data-slot="button"
+      render={render}
+      nativeButton={nativeButton ?? ehBotaoNativo(render)}
       className={cn(buttonVariants({ variant, size, className }))}
       disabled={disabled || isLoading}
       {...props}
