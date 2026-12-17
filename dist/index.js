@@ -62,6 +62,8 @@ __export(index_exports, {
   Popover: () => Popover,
   PopoverContent: () => PopoverContent,
   PopoverTrigger: () => PopoverTrigger,
+  RadioGroup: () => RadioGroup,
+  RadioGroupItem: () => RadioGroupItem,
   Select: () => Select,
   SelectContent: () => SelectContent,
   SelectGroup: () => SelectGroup,
@@ -1014,11 +1016,46 @@ function PopoverContent({
   ) });
 }
 
+// src/components/radio-group.tsx
+var import_radio = require("@base-ui/react/radio");
+var import_radio_group = require("@base-ui/react/radio-group");
+var import_jsx_runtime9 = require("react/jsx-runtime");
+function RadioGroup({ className, ...props }) {
+  return /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+    import_radio_group.RadioGroup,
+    {
+      "data-slot": "radio-group",
+      className: cn("grid w-full gap-2", className),
+      ...props
+    }
+  );
+}
+function RadioGroupItem({ className, ...props }) {
+  return /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+    import_radio.Radio.Root,
+    {
+      "data-slot": "radio-group-item",
+      className: cn(
+        "peer relative flex aspect-square size-4 shrink-0 items-center justify-center rounded-full border border-input bg-transparent outline-none transition-colors focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 data-checked:border-primary data-checked:bg-primary data-disabled:cursor-not-allowed data-disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:bg-input/30 dark:data-checked:bg-primary",
+        className
+      ),
+      ...props,
+      children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+        import_radio.Radio.Indicator,
+        {
+          "data-slot": "radio-group-indicator",
+          className: "size-1.5 rounded-full bg-primary-foreground"
+        }
+      )
+    }
+  );
+}
+
 // src/components/select.tsx
 var React2 = __toESM(require("react"));
 var import_select = require("@base-ui/react/select");
 var import_lucide_react5 = require("lucide-react");
-var import_jsx_runtime9 = require("react/jsx-runtime");
+var import_jsx_runtime10 = require("react/jsx-runtime");
 function itemsFromChildren(children) {
   const items = [];
   React2.Children.forEach(children, (child) => {
@@ -1036,10 +1073,10 @@ function itemsFromChildren(children) {
 }
 function Select({ children, ...props }) {
   const items = React2.useMemo(() => itemsFromChildren(children), [children]);
-  return /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(import_select.Select.Root, { items, ...props, children });
+  return /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(import_select.Select.Root, { items, ...props, children });
 }
 function SelectGroup({ className, ...props }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
     import_select.Select.Group,
     {
       "data-slot": "select-group",
@@ -1049,7 +1086,7 @@ function SelectGroup({ className, ...props }) {
   );
 }
 function SelectValue({ className, ...props }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
     import_select.Select.Value,
     {
       "data-slot": "select-value",
@@ -1064,7 +1101,7 @@ function SelectTrigger({
   children,
   ...props
 }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(
     import_select.Select.Trigger,
     {
       "data-slot": "select-trigger",
@@ -1076,10 +1113,10 @@ function SelectTrigger({
       ...props,
       children: [
         children,
-        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
           import_select.Select.Icon,
           {
-            render: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(import_lucide_react5.ChevronDownIcon, { className: "pointer-events-none size-4 text-muted-foreground" })
+            render: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(import_lucide_react5.ChevronDownIcon, { className: "pointer-events-none size-4 text-muted-foreground" })
           }
         )
       ]
@@ -1096,7 +1133,7 @@ function SelectContent({
   alignItemWithTrigger = true,
   ...props
 }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(import_select.Select.Portal, { children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(import_select.Select.Portal, { children: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
     import_select.Select.Positioner,
     {
       side,
@@ -1105,7 +1142,7 @@ function SelectContent({
       alignOffset,
       alignItemWithTrigger,
       className: "isolate z-50",
-      children: /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)(
+      children: /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(
         import_select.Select.Popup,
         {
           "data-slot": "select-content",
@@ -1113,9 +1150,9 @@ function SelectContent({
           className: cn("relative isolate z-50 max-h-(--available-height) w-(--anchor-width) min-w-36 origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-lg bg-popover text-popover-foreground shadow-md ring-1 ring-foreground/10 duration-100 data-[align-trigger=true]:animate-none data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95", className),
           ...props,
           children: [
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(SelectScrollUpButton, {}),
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(import_select.Select.List, { children }),
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(SelectScrollDownButton, {})
+            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(SelectScrollUpButton, {}),
+            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(import_select.Select.List, { children }),
+            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(SelectScrollDownButton, {})
           ]
         }
       )
@@ -1126,7 +1163,7 @@ function SelectLabel({
   className,
   ...props
 }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
     import_select.Select.GroupLabel,
     {
       "data-slot": "select-label",
@@ -1140,7 +1177,7 @@ function SelectItem({
   children,
   ...props
 }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(
     import_select.Select.Item,
     {
       "data-slot": "select-item",
@@ -1150,12 +1187,12 @@ function SelectItem({
       ),
       ...props,
       children: [
-        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(import_select.Select.ItemText, { className: "flex flex-1 shrink-0 gap-2 whitespace-nowrap", children }),
-        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(import_select.Select.ItemText, { className: "flex flex-1 shrink-0 gap-2 whitespace-nowrap", children }),
+        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
           import_select.Select.ItemIndicator,
           {
-            render: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "pointer-events-none absolute right-2 flex size-4 items-center justify-center" }),
-            children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(import_lucide_react5.CheckIcon, { className: "pointer-events-none" })
+            render: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "pointer-events-none absolute right-2 flex size-4 items-center justify-center" }),
+            children: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(import_lucide_react5.CheckIcon, { className: "pointer-events-none" })
           }
         )
       ]
@@ -1166,7 +1203,7 @@ function SelectSeparator({
   className,
   ...props
 }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
     import_select.Select.Separator,
     {
       "data-slot": "select-separator",
@@ -1179,7 +1216,7 @@ function SelectScrollUpButton({
   className,
   ...props
 }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
     import_select.Select.ScrollUpArrow,
     {
       "data-slot": "select-scroll-up-button",
@@ -1188,7 +1225,7 @@ function SelectScrollUpButton({
         className
       ),
       ...props,
-      children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+      children: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
         import_lucide_react5.ChevronUpIcon,
         {}
       )
@@ -1199,7 +1236,7 @@ function SelectScrollDownButton({
   className,
   ...props
 }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
     import_select.Select.ScrollDownArrow,
     {
       "data-slot": "select-scroll-down-button",
@@ -1208,7 +1245,7 @@ function SelectScrollDownButton({
         className
       ),
       ...props,
-      children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+      children: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
         import_lucide_react5.ChevronDownIcon,
         {}
       )
@@ -1218,13 +1255,13 @@ function SelectScrollDownButton({
 
 // src/components/separator.tsx
 var import_separator = require("@base-ui/react/separator");
-var import_jsx_runtime10 = require("react/jsx-runtime");
+var import_jsx_runtime11 = require("react/jsx-runtime");
 function Separator({
   className,
   orientation = "horizontal",
   ...props
 }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
     import_separator.Separator,
     {
       "data-slot": "separator",
@@ -1239,9 +1276,9 @@ function Separator({
 }
 
 // src/components/sidebar-app-switcher.tsx
-var import_jsx_runtime11 = require("react/jsx-runtime");
+var import_jsx_runtime12 = require("react/jsx-runtime");
 function DefaultSystemIcon() {
-  return /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(
     "svg",
     {
       viewBox: "0 0 24 24",
@@ -1249,16 +1286,16 @@ function DefaultSystemIcon() {
       "aria-hidden": "true",
       className: "size-4",
       children: [
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("rect", { x: "3", y: "3", width: "7", height: "7", rx: "1.5", stroke: "currentColor", strokeWidth: "1.5" }),
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("rect", { x: "14", y: "3", width: "7", height: "7", rx: "1.5", stroke: "currentColor", strokeWidth: "1.5" }),
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("rect", { x: "3", y: "14", width: "7", height: "7", rx: "1.5", stroke: "currentColor", strokeWidth: "1.5" }),
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("rect", { x: "14", y: "14", width: "7", height: "7", rx: "1.5", stroke: "currentColor", strokeWidth: "1.5" })
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("rect", { x: "3", y: "3", width: "7", height: "7", rx: "1.5", stroke: "currentColor", strokeWidth: "1.5" }),
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("rect", { x: "14", y: "3", width: "7", height: "7", rx: "1.5", stroke: "currentColor", strokeWidth: "1.5" }),
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("rect", { x: "3", y: "14", width: "7", height: "7", rx: "1.5", stroke: "currentColor", strokeWidth: "1.5" }),
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("rect", { x: "14", y: "14", width: "7", height: "7", rx: "1.5", stroke: "currentColor", strokeWidth: "1.5" })
       ]
     }
   );
 }
 function ChevronDownIcon2({ className }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("svg", { viewBox: "0 0 24 24", fill: "none", "aria-hidden": "true", className, children: /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("path", { d: "M6 9l6 6 6-6", stroke: "currentColor", strokeWidth: "2", strokeLinecap: "round", strokeLinejoin: "round" }) });
+  return /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("svg", { viewBox: "0 0 24 24", fill: "none", "aria-hidden": "true", className, children: /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("path", { d: "M6 9l6 6 6-6", stroke: "currentColor", strokeWidth: "2", strokeLinecap: "round", strokeLinejoin: "round" }) });
 }
 function AppSwitcher({
   appName,
@@ -1268,8 +1305,8 @@ function AppSwitcher({
   className,
   onSystemNavigate
 }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(Popover, { children: [
-    /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(Popover, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(
       PopoverTrigger,
       {
         className: cn(
@@ -1277,32 +1314,32 @@ function AppSwitcher({
           className
         ),
         children: [
-          /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { className: "text-xl font-semibold text-foreground", children: appName }),
-            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { className: "text-sm text-primary", children: "by Sai Creative" })
+          /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { className: "text-xl font-semibold text-foreground", children: appName }),
+            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { className: "text-sm text-primary", children: "by Sai Creative" })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(ChevronDownIcon2, { className: "size-4 shrink-0 text-muted-foreground" })
+          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(ChevronDownIcon2, { className: "size-4 shrink-0 text-muted-foreground" })
         ]
       }
     ),
-    /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(PopoverContent, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { className: "px-2 py-1.5 text-xs font-medium text-muted-foreground", children: "Sistemas Sai Creative" }),
-      loading ? /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { className: "px-2 py-1.5 text-sm text-muted-foreground", children: "Carregando\u2026" }) : systems.map((system) => {
-        const icon = systemIcons?.[system.key] ?? /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(DefaultSystemIcon, {});
+    /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(PopoverContent, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { className: "px-2 py-1.5 text-xs font-medium text-muted-foreground", children: "Sistemas Sai Creative" }),
+      loading ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { className: "px-2 py-1.5 text-sm text-muted-foreground", children: "Carregando\u2026" }) : systems.map((system) => {
+        const icon = systemIcons?.[system.key] ?? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(DefaultSystemIcon, {});
         const statusLabel = system.em_construcao ? "Em constru\xE7\xE3o" : !system.url ? "Em breve" : null;
-        const itemContent = /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(import_jsx_runtime11.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "flex size-9 shrink-0 items-center justify-center rounded-md bg-muted text-foreground", children: icon }),
-          /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("span", { className: "flex flex-col", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("span", { className: "flex items-center gap-1.5 text-sm font-medium text-foreground", children: [
+        const itemContent = /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(import_jsx_runtime12.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { className: "flex size-9 shrink-0 items-center justify-center rounded-md bg-muted text-foreground", children: icon }),
+          /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("span", { className: "flex flex-col", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("span", { className: "flex items-center gap-1.5 text-sm font-medium text-foreground", children: [
               system.label,
-              system.novo && /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(Badge, { className: "h-4 px-1.5 text-[10px]", children: "Novo" }),
-              system.beta && /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(Badge, { variant: "outline", className: "h-4 px-1.5 text-[10px]", children: "Beta" })
+              system.novo && /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(Badge, { className: "h-4 px-1.5 text-[10px]", children: "Novo" }),
+              system.beta && /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(Badge, { variant: "outline", className: "h-4 px-1.5 text-[10px]", children: "Beta" })
             ] }),
-            statusLabel && /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "text-xs text-muted-foreground", children: statusLabel })
+            statusLabel && /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { className: "text-xs text-muted-foreground", children: statusLabel })
           ] })
         ] });
         if (statusLabel) {
-          return /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+          return /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
             "div",
             {
               "aria-disabled": "true",
@@ -1312,7 +1349,7 @@ function AppSwitcher({
             system.key
           );
         }
-        return /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+        return /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
           "a",
           {
             href: system.url ?? void 0,
@@ -1329,17 +1366,17 @@ function AppSwitcher({
 
 // src/components/sidebar-brand-selector.tsx
 var React3 = __toESM(require("react"));
-var import_jsx_runtime12 = require("react/jsx-runtime");
+var import_jsx_runtime13 = require("react/jsx-runtime");
 function ChevronDownIcon3({ className }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("svg", { viewBox: "0 0 24 24", fill: "none", "aria-hidden": "true", className, children: /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("path", { d: "M6 9l6 6 6-6", stroke: "currentColor", strokeWidth: "2", strokeLinecap: "round", strokeLinejoin: "round" }) });
+  return /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("svg", { viewBox: "0 0 24 24", fill: "none", "aria-hidden": "true", className, children: /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("path", { d: "M6 9l6 6 6-6", stroke: "currentColor", strokeWidth: "2", strokeLinecap: "round", strokeLinejoin: "round" }) });
 }
 function CheckIcon3({ className }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("svg", { viewBox: "0 0 24 24", fill: "none", "aria-hidden": "true", className, children: /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("path", { d: "M5 13l4 4L19 7", stroke: "currentColor", strokeWidth: "2.5", strokeLinecap: "round", strokeLinejoin: "round" }) });
+  return /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("svg", { viewBox: "0 0 24 24", fill: "none", "aria-hidden": "true", className, children: /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("path", { d: "M5 13l4 4L19 7", stroke: "currentColor", strokeWidth: "2.5", strokeLinecap: "round", strokeLinejoin: "round" }) });
 }
 function BrandThumb({ logoUrl }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("div", { className: "size-9 shrink-0 overflow-hidden rounded-md bg-muted", children: logoUrl ? (
+  return /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("div", { className: "size-9 shrink-0 overflow-hidden rounded-md bg-muted", children: logoUrl ? (
     // eslint-disable-next-line @next/next/no-img-element
-    /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("img", { src: logoUrl, alt: "", className: "size-full object-cover" })
+    /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("img", { src: logoUrl, alt: "", className: "size-full object-cover" })
   ) : null });
 }
 function SidebarBrandSelector({
@@ -1357,8 +1394,8 @@ function SidebarBrandSelector({
     onSelect(id);
     setOpen(false);
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(Popover, { open, onOpenChange: setOpen, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)(Popover, { open, onOpenChange: setOpen, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)(
       PopoverTrigger,
       {
         className: cn(
@@ -1366,19 +1403,19 @@ function SidebarBrandSelector({
           className
         ),
         children: [
-          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(BrandThumb, { logoUrl: selectedBrand?.logoUrl }),
-          /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "flex min-w-0 flex-1 flex-col items-start", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { className: "text-xs text-muted-foreground", children: "Perfil" }),
-            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { className: "w-full truncate text-left text-base font-semibold text-foreground", children: loading ? "Carregando\u2026" : selectedBrand?.name ?? "Selecione uma marca" })
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(BrandThumb, { logoUrl: selectedBrand?.logoUrl }),
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "flex min-w-0 flex-1 flex-col items-start", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { className: "text-xs text-muted-foreground", children: "Perfil" }),
+            /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { className: "w-full truncate text-left text-base font-semibold text-foreground", children: loading ? "Carregando\u2026" : selectedBrand?.name ?? "Selecione uma marca" })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(ChevronDownIcon3, { className: "size-4 shrink-0 text-muted-foreground" })
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(ChevronDownIcon3, { className: "size-4 shrink-0 text-muted-foreground" })
         ]
       }
     ),
-    /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(PopoverContent, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)(PopoverContent, { children: [
       brands.map((brand) => {
         const isSelected = brand.id === selectedBrandId;
-        return /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(
+        return /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)(
           "div",
           {
             role: "option",
@@ -1386,10 +1423,10 @@ function SidebarBrandSelector({
             onClick: () => handleSelect(brand.id),
             className: "group flex cursor-pointer items-center gap-3 rounded-md px-2 py-2 transition-colors hover:bg-accent",
             children: [
-              /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(BrandThumb, { logoUrl: brand.logoUrl }),
-              /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { className: "min-w-0 flex-1 truncate text-sm font-medium text-foreground", children: brand.name }),
+              /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(BrandThumb, { logoUrl: brand.logoUrl }),
+              /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { className: "min-w-0 flex-1 truncate text-sm font-medium text-foreground", children: brand.name }),
               renderBrandExtra?.(brand),
-              isSelected && /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(CheckIcon3, { className: "size-4 shrink-0 text-primary" })
+              isSelected && /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(CheckIcon3, { className: "size-4 shrink-0 text-primary" })
             ]
           },
           brand.id
@@ -1401,7 +1438,7 @@ function SidebarBrandSelector({
 }
 
 // src/components/sidebar-nav.tsx
-var import_jsx_runtime13 = require("react/jsx-runtime");
+var import_jsx_runtime14 = require("react/jsx-runtime");
 function SidebarNavItem({
   href,
   label,
@@ -1414,7 +1451,7 @@ function SidebarNavItem({
   className
 }) {
   const Comp = !disabled && linkComponent ? linkComponent : "a";
-  return /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)(
     Comp,
     {
       href: disabled ? void 0 : href,
@@ -1428,24 +1465,24 @@ function SidebarNavItem({
         className
       ),
       children: [
-        /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { className: "flex size-4 shrink-0 items-center justify-center [&_svg]:size-4", children: icon }),
-        /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { className: "flex-1 truncate", children: label }),
+        /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("span", { className: "flex size-4 shrink-0 items-center justify-center [&_svg]:size-4", children: icon }),
+        /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("span", { className: "flex-1 truncate", children: label }),
         statusIndicator
       ]
     }
   );
 }
 function SidebarNavSection({ label, children, className }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: cn("flex flex-col gap-1 px-4 py-4", className), children: [
-    label && /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("p", { className: "px-3 pb-1 text-xs font-medium tracking-wide text-muted-foreground uppercase", children: label }),
-    /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("nav", { className: "flex flex-col gap-1", children })
+  return /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: cn("flex flex-col gap-1 px-4 py-4", className), children: [
+    label && /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("p", { className: "px-3 pb-1 text-xs font-medium tracking-wide text-muted-foreground uppercase", children: label }),
+    /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("nav", { className: "flex flex-col gap-1", children })
   ] });
 }
 
 // src/components/sidebar-shell.tsx
-var import_jsx_runtime14 = require("react/jsx-runtime");
+var import_jsx_runtime15 = require("react/jsx-runtime");
 function SidebarShell({ children, footer, className }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(
     "aside",
     {
       className: cn(
@@ -1453,8 +1490,8 @@ function SidebarShell({ children, footer, className }) {
         className
       ),
       children: [
-        /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { className: "flex-1 overflow-y-auto", children }),
-        footer && /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { className: "border-t border-sidebar-border", children: footer })
+        /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("div", { className: "flex-1 overflow-y-auto", children }),
+        footer && /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("div", { className: "border-t border-sidebar-border", children: footer })
       ]
     }
   );
@@ -1467,13 +1504,13 @@ var import_lucide_react7 = require("lucide-react");
 var React4 = __toESM(require("react"));
 var import_next_themes = require("next-themes");
 var import_lucide_react6 = require("lucide-react");
-var import_jsx_runtime15 = require("react/jsx-runtime");
+var import_jsx_runtime16 = require("react/jsx-runtime");
 function ThemeToggle({ className }) {
   const { resolvedTheme, setTheme } = (0, import_next_themes.useTheme)();
   const [mounted, setMounted] = React4.useState(false);
   React4.useEffect(() => setMounted(true), []);
   if (!mounted) {
-    return /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
       Button,
       {
         type: "button",
@@ -1482,12 +1519,12 @@ function ThemeToggle({ className }) {
         "aria-label": "Alternar tema",
         disabled: true,
         className,
-        children: /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(import_lucide_react6.Sun, { className: "size-4" })
+        children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(import_lucide_react6.Sun, { className: "size-4" })
       }
     );
   }
   const isDark = resolvedTheme === "dark";
-  return /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
     Button,
     {
       type: "button",
@@ -1496,39 +1533,39 @@ function ThemeToggle({ className }) {
       "aria-label": isDark ? "Mudar para modo claro" : "Mudar para modo escuro",
       onClick: () => setTheme(isDark ? "light" : "dark"),
       className,
-      children: isDark ? /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(import_lucide_react6.Sun, { className: "size-4" }) : /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(import_lucide_react6.Moon, { className: "size-4" })
+      children: isDark ? /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(import_lucide_react6.Sun, { className: "size-4" }) : /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(import_lucide_react6.Moon, { className: "size-4" })
     }
   );
 }
 
 // src/components/sidebar-user-footer.tsx
-var import_jsx_runtime16 = require("react/jsx-runtime");
+var import_jsx_runtime17 = require("react/jsx-runtime");
 function SidebarUserFooter({ email, name, role, onLogout, className }) {
   const displayName = name?.trim() || null;
   const initials = displayName ? displayName.split(/\s+/).slice(0, 2).map((part) => part[0]).join("").toUpperCase() : email ? email.slice(0, 2).toUpperCase() : "??";
-  return /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: cn("flex flex-col gap-1 px-2 py-2", className), children: [
-    /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "flex items-center gap-2 rounded-md px-2 py-1.5", children: [
-      email ? /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(import_jsx_runtime16.Fragment, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("div", { className: "flex size-7 shrink-0 items-center justify-center rounded-full bg-sidebar-primary/15 text-xs font-semibold text-sidebar-primary", children: initials }),
-        /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "min-w-0 flex-1", children: [
-          displayName ? /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(import_jsx_runtime16.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("p", { className: "truncate text-sm font-medium text-sidebar-foreground", children: displayName }),
-            /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("p", { className: "truncate text-xs text-muted-foreground", title: email, children: email })
-          ] }) : /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("p", { className: "truncate text-xs font-medium text-sidebar-foreground", children: email }),
-          role && /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("p", { className: "text-xs capitalize text-muted-foreground", children: role })
+  return /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("div", { className: cn("flex flex-col gap-1 px-2 py-2", className), children: [
+    /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("div", { className: "flex items-center gap-2 rounded-md px-2 py-1.5", children: [
+      email ? /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)(import_jsx_runtime17.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("div", { className: "flex size-7 shrink-0 items-center justify-center rounded-full bg-sidebar-primary/15 text-xs font-semibold text-sidebar-primary", children: initials }),
+        /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("div", { className: "min-w-0 flex-1", children: [
+          displayName ? /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)(import_jsx_runtime17.Fragment, { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("p", { className: "truncate text-sm font-medium text-sidebar-foreground", children: displayName }),
+            /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("p", { className: "truncate text-xs text-muted-foreground", title: email, children: email })
+          ] }) : /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("p", { className: "truncate text-xs font-medium text-sidebar-foreground", children: email }),
+          role && /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("p", { className: "text-xs capitalize text-muted-foreground", children: role })
         ] })
-      ] }) : /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("div", { className: "flex-1" }),
-      /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(ThemeToggle, {})
+      ] }) : /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("div", { className: "flex-1" }),
+      /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(ThemeToggle, {})
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(
+    /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)(
       "button",
       {
         type: "button",
         onClick: onLogout,
         className: "flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus:outline-none",
         children: [
-          /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(import_lucide_react7.LogOut, { className: "size-4 shrink-0" }),
-          /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { children: "Sair" })
+          /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(import_lucide_react7.LogOut, { className: "size-4 shrink-0" }),
+          /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("span", { children: "Sair" })
         ]
       }
     )
@@ -1536,9 +1573,9 @@ function SidebarUserFooter({ email, name, role, onLogout, className }) {
 }
 
 // src/components/skeleton.tsx
-var import_jsx_runtime17 = require("react/jsx-runtime");
+var import_jsx_runtime18 = require("react/jsx-runtime");
 function Skeleton({ className, ...props }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(
     "div",
     {
       "data-slot": "skeleton",
@@ -1552,20 +1589,20 @@ function Skeleton({ className, ...props }) {
 var import_next_themes2 = require("next-themes");
 var import_sonner = require("sonner");
 var import_lucide_react8 = require("lucide-react");
-var import_jsx_runtime18 = require("react/jsx-runtime");
+var import_jsx_runtime19 = require("react/jsx-runtime");
 var Toaster = ({ ...props }) => {
   const { theme = "system" } = (0, import_next_themes2.useTheme)();
-  return /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(
     import_sonner.Toaster,
     {
       theme,
       className: "toaster group",
       icons: {
-        success: /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(import_lucide_react8.CircleCheckIcon, { className: "size-4" }),
-        info: /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(import_lucide_react8.InfoIcon, { className: "size-4" }),
-        warning: /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(import_lucide_react8.TriangleAlertIcon, { className: "size-4" }),
-        error: /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(import_lucide_react8.OctagonXIcon, { className: "size-4" }),
-        loading: /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(import_lucide_react8.Loader2Icon, { className: "size-4 animate-spin" })
+        success: /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(import_lucide_react8.CircleCheckIcon, { className: "size-4" }),
+        info: /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(import_lucide_react8.InfoIcon, { className: "size-4" }),
+        warning: /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(import_lucide_react8.TriangleAlertIcon, { className: "size-4" }),
+        error: /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(import_lucide_react8.OctagonXIcon, { className: "size-4" }),
+        loading: /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(import_lucide_react8.Loader2Icon, { className: "size-4 animate-spin" })
       },
       style: {
         "--normal-bg": "var(--popover)",
@@ -1586,13 +1623,13 @@ var Toaster = ({ ...props }) => {
 // src/components/tabs.tsx
 var import_tabs = require("@base-ui/react/tabs");
 var import_class_variance_authority3 = require("class-variance-authority");
-var import_jsx_runtime19 = require("react/jsx-runtime");
+var import_jsx_runtime20 = require("react/jsx-runtime");
 function Tabs({
   className,
   orientation = "horizontal",
   ...props
 }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(
     import_tabs.Tabs.Root,
     {
       "data-slot": "tabs",
@@ -1624,7 +1661,7 @@ function TabsList({
   variant = "default",
   ...props
 }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(
     import_tabs.Tabs.List,
     {
       "data-slot": "tabs-list",
@@ -1635,7 +1672,7 @@ function TabsList({
   );
 }
 function TabsTrigger({ className, ...props }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(
     import_tabs.Tabs.Tab,
     {
       "data-slot": "tabs-trigger",
@@ -1651,7 +1688,7 @@ function TabsTrigger({ className, ...props }) {
   );
 }
 function TabsContent({ className, ...props }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(
     import_tabs.Tabs.Panel,
     {
       "data-slot": "tabs-content",
@@ -1662,9 +1699,9 @@ function TabsContent({ className, ...props }) {
 }
 
 // src/components/textarea.tsx
-var import_jsx_runtime20 = require("react/jsx-runtime");
+var import_jsx_runtime21 = require("react/jsx-runtime");
 function Textarea({ className, ...props }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(
     "textarea",
     {
       "data-slot": "textarea",
@@ -1679,9 +1716,9 @@ function Textarea({ className, ...props }) {
 
 // src/components/theme-provider.tsx
 var import_next_themes3 = require("next-themes");
-var import_jsx_runtime21 = require("react/jsx-runtime");
+var import_jsx_runtime22 = require("react/jsx-runtime");
 function ThemeProvider({ children, ...props }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(import_next_themes3.ThemeProvider, { attribute: "class", defaultTheme: "dark", enableSystem: false, ...props, children });
+  return /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(import_next_themes3.ThemeProvider, { attribute: "class", defaultTheme: "dark", enableSystem: false, ...props, children });
 }
 // Annotate the CommonJS export names for ESM import in node:
 0 && (module.exports = {
@@ -1716,6 +1753,8 @@ function ThemeProvider({ children, ...props }) {
   Popover,
   PopoverContent,
   PopoverTrigger,
+  RadioGroup,
+  RadioGroupItem,
   Select,
   SelectContent,
   SelectGroup,

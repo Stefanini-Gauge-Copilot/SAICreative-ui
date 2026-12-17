@@ -6,6 +6,8 @@ import { Button as Button$1 } from '@base-ui/react/button';
 import { Checkbox as Checkbox$1 } from '@base-ui/react/checkbox';
 import { Dialog as Dialog$1 } from '@base-ui/react/dialog';
 import { Popover as Popover$1 } from '@base-ui/react/popover';
+import { Radio } from '@base-ui/react/radio';
+import { RadioGroup as RadioGroup$1 } from '@base-ui/react/radio-group';
 import { Select as Select$1 } from '@base-ui/react/select';
 import { Separator as Separator$1 } from '@base-ui/react/separator';
 import { ToasterProps } from 'sonner';
@@ -297,6 +299,9 @@ declare function Popover({ ...props }: Popover$1.Root.Props): React$1.JSX.Elemen
 declare function PopoverTrigger({ ...props }: Popover$1.Trigger.Props): React$1.JSX.Element;
 declare function PopoverContent({ className, side, sideOffset, align, alignOffset, ...props }: Popover$1.Popup.Props & Pick<Popover$1.Positioner.Props, "align" | "alignOffset" | "side" | "sideOffset">): React$1.JSX.Element;
 
+declare function RadioGroup({ className, ...props }: RadioGroup$1.Props): React$1.JSX.Element;
+declare function RadioGroupItem({ className, ...props }: Radio.Root.Props): React$1.JSX.Element;
+
 declare function Select({ children, ...props }: Select$1.Root.Props<any>): React$1.JSX.Element;
 declare function SelectGroup({ className, ...props }: Select$1.Group.Props): React$1.JSX.Element;
 declare function SelectValue({ className, ...props }: Select$1.Value.Props): React$1.JSX.Element;
@@ -514,4 +519,4 @@ declare function ThemeToggle({ className }: ThemeToggleProps): React$1.JSX.Eleme
 
 declare function cn(...inputs: ClassValue[]): string;
 
-export { AppSwitcher, type AppSwitcherProps, Badge, type BrandOption, Button, CAMADAS_CONTEUDO, CHECKLIST_CAMPOS, type CamadaConteudo, type CampoGuiaId, Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle, Checkbox, Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogOverlay, DialogPortal, DialogTitle, DialogTrigger, FieldHelp, type FieldHelpProps, GUIA_CAMPOS, type GuiaCampo, Input, Label, MANUAL_PREENCHIMENTO_URL, Popover, PopoverContent, PopoverTrigger, Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectScrollDownButton, SelectScrollUpButton, SelectSeparator, SelectTrigger, SelectValue, Separator, SidebarBrandSelector, type SidebarBrandSelectorProps, type SidebarLinkComponent, SidebarNavItem, type SidebarNavItemProps, SidebarNavSection, type SidebarNavSectionProps, SidebarShell, type SidebarShellProps, SidebarUserFooter, type SidebarUserFooterProps, Skeleton, type SystemEntry, Tabs, TabsContent, TabsList, TabsTrigger, Textarea, ThemeProvider, ThemeToggle, type ThemeToggleProps, Toaster, badgeVariants, buttonVariants, cn, linkDoManual, tabsListVariants };
+export { AppSwitcher, type AppSwitcherProps, Badge, type BrandOption, Button, CAMADAS_CONTEUDO, CHECKLIST_CAMPOS, type CamadaConteudo, type CampoGuiaId, Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle, Checkbox, Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogOverlay, DialogPortal, DialogTitle, DialogTrigger, FieldHelp, type FieldHelpProps, GUIA_CAMPOS, type GuiaCampo, Input, Label, MANUAL_PREENCHIMENTO_URL, Popover, PopoverContent, PopoverTrigger, RadioGroup, RadioGroupItem, Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectScrollDownButton, SelectScrollUpButton, SelectSeparator, SelectTrigger, SelectValue, Separator, SidebarBrandSelector, type SidebarBrandSelectorProps, type SidebarLinkComponent, SidebarNavItem, type SidebarNavItemProps, SidebarNavSection, type SidebarNavSectionProps, SidebarShell, type SidebarShellProps, SidebarUserFooter, type SidebarUserFooterProps, Skeleton, type SystemEntry, Tabs, TabsContent, TabsList, TabsTrigger, Textarea, ThemeProvider, ThemeToggle, type ThemeToggleProps, Toaster, badgeVariants, buttonVariants, cn, linkDoManual, tabsListVariants };

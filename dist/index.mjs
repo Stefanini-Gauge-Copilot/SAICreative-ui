@@ -918,11 +918,46 @@ function PopoverContent({
   ) });
 }
 
+// src/components/radio-group.tsx
+import { Radio as RadioPrimitive } from "@base-ui/react/radio";
+import { RadioGroup as RadioGroupPrimitive } from "@base-ui/react/radio-group";
+import { jsx as jsx9 } from "react/jsx-runtime";
+function RadioGroup({ className, ...props }) {
+  return /* @__PURE__ */ jsx9(
+    RadioGroupPrimitive,
+    {
+      "data-slot": "radio-group",
+      className: cn("grid w-full gap-2", className),
+      ...props
+    }
+  );
+}
+function RadioGroupItem({ className, ...props }) {
+  return /* @__PURE__ */ jsx9(
+    RadioPrimitive.Root,
+    {
+      "data-slot": "radio-group-item",
+      className: cn(
+        "peer relative flex aspect-square size-4 shrink-0 items-center justify-center rounded-full border border-input bg-transparent outline-none transition-colors focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 data-checked:border-primary data-checked:bg-primary data-disabled:cursor-not-allowed data-disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:bg-input/30 dark:data-checked:bg-primary",
+        className
+      ),
+      ...props,
+      children: /* @__PURE__ */ jsx9(
+        RadioPrimitive.Indicator,
+        {
+          "data-slot": "radio-group-indicator",
+          className: "size-1.5 rounded-full bg-primary-foreground"
+        }
+      )
+    }
+  );
+}
+
 // src/components/select.tsx
 import * as React2 from "react";
 import { Select as SelectPrimitive } from "@base-ui/react/select";
 import { ChevronDownIcon, CheckIcon as CheckIcon2, ChevronUpIcon } from "lucide-react";
-import { jsx as jsx9, jsxs as jsxs4 } from "react/jsx-runtime";
+import { jsx as jsx10, jsxs as jsxs4 } from "react/jsx-runtime";
 function itemsFromChildren(children) {
   const items = [];
   React2.Children.forEach(children, (child) => {
@@ -940,10 +975,10 @@ function itemsFromChildren(children) {
 }
 function Select({ children, ...props }) {
   const items = React2.useMemo(() => itemsFromChildren(children), [children]);
-  return /* @__PURE__ */ jsx9(SelectPrimitive.Root, { items, ...props, children });
+  return /* @__PURE__ */ jsx10(SelectPrimitive.Root, { items, ...props, children });
 }
 function SelectGroup({ className, ...props }) {
-  return /* @__PURE__ */ jsx9(
+  return /* @__PURE__ */ jsx10(
     SelectPrimitive.Group,
     {
       "data-slot": "select-group",
@@ -953,7 +988,7 @@ function SelectGroup({ className, ...props }) {
   );
 }
 function SelectValue({ className, ...props }) {
-  return /* @__PURE__ */ jsx9(
+  return /* @__PURE__ */ jsx10(
     SelectPrimitive.Value,
     {
       "data-slot": "select-value",
@@ -980,10 +1015,10 @@ function SelectTrigger({
       ...props,
       children: [
         children,
-        /* @__PURE__ */ jsx9(
+        /* @__PURE__ */ jsx10(
           SelectPrimitive.Icon,
           {
-            render: /* @__PURE__ */ jsx9(ChevronDownIcon, { className: "pointer-events-none size-4 text-muted-foreground" })
+            render: /* @__PURE__ */ jsx10(ChevronDownIcon, { className: "pointer-events-none size-4 text-muted-foreground" })
           }
         )
       ]
@@ -1000,7 +1035,7 @@ function SelectContent({
   alignItemWithTrigger = true,
   ...props
 }) {
-  return /* @__PURE__ */ jsx9(SelectPrimitive.Portal, { children: /* @__PURE__ */ jsx9(
+  return /* @__PURE__ */ jsx10(SelectPrimitive.Portal, { children: /* @__PURE__ */ jsx10(
     SelectPrimitive.Positioner,
     {
       side,
@@ -1017,9 +1052,9 @@ function SelectContent({
           className: cn("relative isolate z-50 max-h-(--available-height) w-(--anchor-width) min-w-36 origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-lg bg-popover text-popover-foreground shadow-md ring-1 ring-foreground/10 duration-100 data-[align-trigger=true]:animate-none data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95", className),
           ...props,
           children: [
-            /* @__PURE__ */ jsx9(SelectScrollUpButton, {}),
-            /* @__PURE__ */ jsx9(SelectPrimitive.List, { children }),
-            /* @__PURE__ */ jsx9(SelectScrollDownButton, {})
+            /* @__PURE__ */ jsx10(SelectScrollUpButton, {}),
+            /* @__PURE__ */ jsx10(SelectPrimitive.List, { children }),
+            /* @__PURE__ */ jsx10(SelectScrollDownButton, {})
           ]
         }
       )
@@ -1030,7 +1065,7 @@ function SelectLabel({
   className,
   ...props
 }) {
-  return /* @__PURE__ */ jsx9(
+  return /* @__PURE__ */ jsx10(
     SelectPrimitive.GroupLabel,
     {
       "data-slot": "select-label",
@@ -1054,12 +1089,12 @@ function SelectItem({
       ),
       ...props,
       children: [
-        /* @__PURE__ */ jsx9(SelectPrimitive.ItemText, { className: "flex flex-1 shrink-0 gap-2 whitespace-nowrap", children }),
-        /* @__PURE__ */ jsx9(
+        /* @__PURE__ */ jsx10(SelectPrimitive.ItemText, { className: "flex flex-1 shrink-0 gap-2 whitespace-nowrap", children }),
+        /* @__PURE__ */ jsx10(
           SelectPrimitive.ItemIndicator,
           {
-            render: /* @__PURE__ */ jsx9("span", { className: "pointer-events-none absolute right-2 flex size-4 items-center justify-center" }),
-            children: /* @__PURE__ */ jsx9(CheckIcon2, { className: "pointer-events-none" })
+            render: /* @__PURE__ */ jsx10("span", { className: "pointer-events-none absolute right-2 flex size-4 items-center justify-center" }),
+            children: /* @__PURE__ */ jsx10(CheckIcon2, { className: "pointer-events-none" })
           }
         )
       ]
@@ -1070,7 +1105,7 @@ function SelectSeparator({
   className,
   ...props
 }) {
-  return /* @__PURE__ */ jsx9(
+  return /* @__PURE__ */ jsx10(
     SelectPrimitive.Separator,
     {
       "data-slot": "select-separator",
@@ -1083,7 +1118,7 @@ function SelectScrollUpButton({
   className,
   ...props
 }) {
-  return /* @__PURE__ */ jsx9(
+  return /* @__PURE__ */ jsx10(
     SelectPrimitive.ScrollUpArrow,
     {
       "data-slot": "select-scroll-up-button",
@@ -1092,7 +1127,7 @@ function SelectScrollUpButton({
         className
       ),
       ...props,
-      children: /* @__PURE__ */ jsx9(
+      children: /* @__PURE__ */ jsx10(
         ChevronUpIcon,
         {}
       )
@@ -1103,7 +1138,7 @@ function SelectScrollDownButton({
   className,
   ...props
 }) {
-  return /* @__PURE__ */ jsx9(
+  return /* @__PURE__ */ jsx10(
     SelectPrimitive.ScrollDownArrow,
     {
       "data-slot": "select-scroll-down-button",
@@ -1112,7 +1147,7 @@ function SelectScrollDownButton({
         className
       ),
       ...props,
-      children: /* @__PURE__ */ jsx9(
+      children: /* @__PURE__ */ jsx10(
         ChevronDownIcon,
         {}
       )
@@ -1122,13 +1157,13 @@ function SelectScrollDownButton({
 
 // src/components/separator.tsx
 import { Separator as SeparatorPrimitive } from "@base-ui/react/separator";
-import { jsx as jsx10 } from "react/jsx-runtime";
+import { jsx as jsx11 } from "react/jsx-runtime";
 function Separator({
   className,
   orientation = "horizontal",
   ...props
 }) {
-  return /* @__PURE__ */ jsx10(
+  return /* @__PURE__ */ jsx11(
     SeparatorPrimitive,
     {
       "data-slot": "separator",
@@ -1143,7 +1178,7 @@ function Separator({
 }
 
 // src/components/sidebar-app-switcher.tsx
-import { Fragment, jsx as jsx11, jsxs as jsxs5 } from "react/jsx-runtime";
+import { Fragment, jsx as jsx12, jsxs as jsxs5 } from "react/jsx-runtime";
 function DefaultSystemIcon() {
   return /* @__PURE__ */ jsxs5(
     "svg",
@@ -1153,16 +1188,16 @@ function DefaultSystemIcon() {
       "aria-hidden": "true",
       className: "size-4",
       children: [
-        /* @__PURE__ */ jsx11("rect", { x: "3", y: "3", width: "7", height: "7", rx: "1.5", stroke: "currentColor", strokeWidth: "1.5" }),
-        /* @__PURE__ */ jsx11("rect", { x: "14", y: "3", width: "7", height: "7", rx: "1.5", stroke: "currentColor", strokeWidth: "1.5" }),
-        /* @__PURE__ */ jsx11("rect", { x: "3", y: "14", width: "7", height: "7", rx: "1.5", stroke: "currentColor", strokeWidth: "1.5" }),
-        /* @__PURE__ */ jsx11("rect", { x: "14", y: "14", width: "7", height: "7", rx: "1.5", stroke: "currentColor", strokeWidth: "1.5" })
+        /* @__PURE__ */ jsx12("rect", { x: "3", y: "3", width: "7", height: "7", rx: "1.5", stroke: "currentColor", strokeWidth: "1.5" }),
+        /* @__PURE__ */ jsx12("rect", { x: "14", y: "3", width: "7", height: "7", rx: "1.5", stroke: "currentColor", strokeWidth: "1.5" }),
+        /* @__PURE__ */ jsx12("rect", { x: "3", y: "14", width: "7", height: "7", rx: "1.5", stroke: "currentColor", strokeWidth: "1.5" }),
+        /* @__PURE__ */ jsx12("rect", { x: "14", y: "14", width: "7", height: "7", rx: "1.5", stroke: "currentColor", strokeWidth: "1.5" })
       ]
     }
   );
 }
 function ChevronDownIcon2({ className }) {
-  return /* @__PURE__ */ jsx11("svg", { viewBox: "0 0 24 24", fill: "none", "aria-hidden": "true", className, children: /* @__PURE__ */ jsx11("path", { d: "M6 9l6 6 6-6", stroke: "currentColor", strokeWidth: "2", strokeLinecap: "round", strokeLinejoin: "round" }) });
+  return /* @__PURE__ */ jsx12("svg", { viewBox: "0 0 24 24", fill: "none", "aria-hidden": "true", className, children: /* @__PURE__ */ jsx12("path", { d: "M6 9l6 6 6-6", stroke: "currentColor", strokeWidth: "2", strokeLinecap: "round", strokeLinejoin: "round" }) });
 }
 function AppSwitcher({
   appName,
@@ -1182,31 +1217,31 @@ function AppSwitcher({
         ),
         children: [
           /* @__PURE__ */ jsxs5("div", { children: [
-            /* @__PURE__ */ jsx11("p", { className: "text-xl font-semibold text-foreground", children: appName }),
-            /* @__PURE__ */ jsx11("p", { className: "text-sm text-primary", children: "by Sai Creative" })
+            /* @__PURE__ */ jsx12("p", { className: "text-xl font-semibold text-foreground", children: appName }),
+            /* @__PURE__ */ jsx12("p", { className: "text-sm text-primary", children: "by Sai Creative" })
           ] }),
-          /* @__PURE__ */ jsx11(ChevronDownIcon2, { className: "size-4 shrink-0 text-muted-foreground" })
+          /* @__PURE__ */ jsx12(ChevronDownIcon2, { className: "size-4 shrink-0 text-muted-foreground" })
         ]
       }
     ),
     /* @__PURE__ */ jsxs5(PopoverContent, { children: [
-      /* @__PURE__ */ jsx11("p", { className: "px-2 py-1.5 text-xs font-medium text-muted-foreground", children: "Sistemas Sai Creative" }),
-      loading ? /* @__PURE__ */ jsx11("p", { className: "px-2 py-1.5 text-sm text-muted-foreground", children: "Carregando\u2026" }) : systems.map((system) => {
-        const icon = systemIcons?.[system.key] ?? /* @__PURE__ */ jsx11(DefaultSystemIcon, {});
+      /* @__PURE__ */ jsx12("p", { className: "px-2 py-1.5 text-xs font-medium text-muted-foreground", children: "Sistemas Sai Creative" }),
+      loading ? /* @__PURE__ */ jsx12("p", { className: "px-2 py-1.5 text-sm text-muted-foreground", children: "Carregando\u2026" }) : systems.map((system) => {
+        const icon = systemIcons?.[system.key] ?? /* @__PURE__ */ jsx12(DefaultSystemIcon, {});
         const statusLabel = system.em_construcao ? "Em constru\xE7\xE3o" : !system.url ? "Em breve" : null;
         const itemContent = /* @__PURE__ */ jsxs5(Fragment, { children: [
-          /* @__PURE__ */ jsx11("span", { className: "flex size-9 shrink-0 items-center justify-center rounded-md bg-muted text-foreground", children: icon }),
+          /* @__PURE__ */ jsx12("span", { className: "flex size-9 shrink-0 items-center justify-center rounded-md bg-muted text-foreground", children: icon }),
           /* @__PURE__ */ jsxs5("span", { className: "flex flex-col", children: [
             /* @__PURE__ */ jsxs5("span", { className: "flex items-center gap-1.5 text-sm font-medium text-foreground", children: [
               system.label,
-              system.novo && /* @__PURE__ */ jsx11(Badge, { className: "h-4 px-1.5 text-[10px]", children: "Novo" }),
-              system.beta && /* @__PURE__ */ jsx11(Badge, { variant: "outline", className: "h-4 px-1.5 text-[10px]", children: "Beta" })
+              system.novo && /* @__PURE__ */ jsx12(Badge, { className: "h-4 px-1.5 text-[10px]", children: "Novo" }),
+              system.beta && /* @__PURE__ */ jsx12(Badge, { variant: "outline", className: "h-4 px-1.5 text-[10px]", children: "Beta" })
             ] }),
-            statusLabel && /* @__PURE__ */ jsx11("span", { className: "text-xs text-muted-foreground", children: statusLabel })
+            statusLabel && /* @__PURE__ */ jsx12("span", { className: "text-xs text-muted-foreground", children: statusLabel })
           ] })
         ] });
         if (statusLabel) {
-          return /* @__PURE__ */ jsx11(
+          return /* @__PURE__ */ jsx12(
             "div",
             {
               "aria-disabled": "true",
@@ -1216,7 +1251,7 @@ function AppSwitcher({
             system.key
           );
         }
-        return /* @__PURE__ */ jsx11(
+        return /* @__PURE__ */ jsx12(
           "a",
           {
             href: system.url ?? void 0,
@@ -1233,17 +1268,17 @@ function AppSwitcher({
 
 // src/components/sidebar-brand-selector.tsx
 import * as React3 from "react";
-import { jsx as jsx12, jsxs as jsxs6 } from "react/jsx-runtime";
+import { jsx as jsx13, jsxs as jsxs6 } from "react/jsx-runtime";
 function ChevronDownIcon3({ className }) {
-  return /* @__PURE__ */ jsx12("svg", { viewBox: "0 0 24 24", fill: "none", "aria-hidden": "true", className, children: /* @__PURE__ */ jsx12("path", { d: "M6 9l6 6 6-6", stroke: "currentColor", strokeWidth: "2", strokeLinecap: "round", strokeLinejoin: "round" }) });
+  return /* @__PURE__ */ jsx13("svg", { viewBox: "0 0 24 24", fill: "none", "aria-hidden": "true", className, children: /* @__PURE__ */ jsx13("path", { d: "M6 9l6 6 6-6", stroke: "currentColor", strokeWidth: "2", strokeLinecap: "round", strokeLinejoin: "round" }) });
 }
 function CheckIcon3({ className }) {
-  return /* @__PURE__ */ jsx12("svg", { viewBox: "0 0 24 24", fill: "none", "aria-hidden": "true", className, children: /* @__PURE__ */ jsx12("path", { d: "M5 13l4 4L19 7", stroke: "currentColor", strokeWidth: "2.5", strokeLinecap: "round", strokeLinejoin: "round" }) });
+  return /* @__PURE__ */ jsx13("svg", { viewBox: "0 0 24 24", fill: "none", "aria-hidden": "true", className, children: /* @__PURE__ */ jsx13("path", { d: "M5 13l4 4L19 7", stroke: "currentColor", strokeWidth: "2.5", strokeLinecap: "round", strokeLinejoin: "round" }) });
 }
 function BrandThumb({ logoUrl }) {
-  return /* @__PURE__ */ jsx12("div", { className: "size-9 shrink-0 overflow-hidden rounded-md bg-muted", children: logoUrl ? (
+  return /* @__PURE__ */ jsx13("div", { className: "size-9 shrink-0 overflow-hidden rounded-md bg-muted", children: logoUrl ? (
     // eslint-disable-next-line @next/next/no-img-element
-    /* @__PURE__ */ jsx12("img", { src: logoUrl, alt: "", className: "size-full object-cover" })
+    /* @__PURE__ */ jsx13("img", { src: logoUrl, alt: "", className: "size-full object-cover" })
   ) : null });
 }
 function SidebarBrandSelector({
@@ -1270,12 +1305,12 @@ function SidebarBrandSelector({
           className
         ),
         children: [
-          /* @__PURE__ */ jsx12(BrandThumb, { logoUrl: selectedBrand?.logoUrl }),
+          /* @__PURE__ */ jsx13(BrandThumb, { logoUrl: selectedBrand?.logoUrl }),
           /* @__PURE__ */ jsxs6("div", { className: "flex min-w-0 flex-1 flex-col items-start", children: [
-            /* @__PURE__ */ jsx12("span", { className: "text-xs text-muted-foreground", children: "Perfil" }),
-            /* @__PURE__ */ jsx12("span", { className: "w-full truncate text-left text-base font-semibold text-foreground", children: loading ? "Carregando\u2026" : selectedBrand?.name ?? "Selecione uma marca" })
+            /* @__PURE__ */ jsx13("span", { className: "text-xs text-muted-foreground", children: "Perfil" }),
+            /* @__PURE__ */ jsx13("span", { className: "w-full truncate text-left text-base font-semibold text-foreground", children: loading ? "Carregando\u2026" : selectedBrand?.name ?? "Selecione uma marca" })
           ] }),
-          /* @__PURE__ */ jsx12(ChevronDownIcon3, { className: "size-4 shrink-0 text-muted-foreground" })
+          /* @__PURE__ */ jsx13(ChevronDownIcon3, { className: "size-4 shrink-0 text-muted-foreground" })
         ]
       }
     ),
@@ -1290,10 +1325,10 @@ function SidebarBrandSelector({
             onClick: () => handleSelect(brand.id),
             className: "group flex cursor-pointer items-center gap-3 rounded-md px-2 py-2 transition-colors hover:bg-accent",
             children: [
-              /* @__PURE__ */ jsx12(BrandThumb, { logoUrl: brand.logoUrl }),
-              /* @__PURE__ */ jsx12("span", { className: "min-w-0 flex-1 truncate text-sm font-medium text-foreground", children: brand.name }),
+              /* @__PURE__ */ jsx13(BrandThumb, { logoUrl: brand.logoUrl }),
+              /* @__PURE__ */ jsx13("span", { className: "min-w-0 flex-1 truncate text-sm font-medium text-foreground", children: brand.name }),
               renderBrandExtra?.(brand),
-              isSelected && /* @__PURE__ */ jsx12(CheckIcon3, { className: "size-4 shrink-0 text-primary" })
+              isSelected && /* @__PURE__ */ jsx13(CheckIcon3, { className: "size-4 shrink-0 text-primary" })
             ]
           },
           brand.id
@@ -1305,7 +1340,7 @@ function SidebarBrandSelector({
 }
 
 // src/components/sidebar-nav.tsx
-import { jsx as jsx13, jsxs as jsxs7 } from "react/jsx-runtime";
+import { jsx as jsx14, jsxs as jsxs7 } from "react/jsx-runtime";
 function SidebarNavItem({
   href,
   label,
@@ -1332,8 +1367,8 @@ function SidebarNavItem({
         className
       ),
       children: [
-        /* @__PURE__ */ jsx13("span", { className: "flex size-4 shrink-0 items-center justify-center [&_svg]:size-4", children: icon }),
-        /* @__PURE__ */ jsx13("span", { className: "flex-1 truncate", children: label }),
+        /* @__PURE__ */ jsx14("span", { className: "flex size-4 shrink-0 items-center justify-center [&_svg]:size-4", children: icon }),
+        /* @__PURE__ */ jsx14("span", { className: "flex-1 truncate", children: label }),
         statusIndicator
       ]
     }
@@ -1341,13 +1376,13 @@ function SidebarNavItem({
 }
 function SidebarNavSection({ label, children, className }) {
   return /* @__PURE__ */ jsxs7("div", { className: cn("flex flex-col gap-1 px-4 py-4", className), children: [
-    label && /* @__PURE__ */ jsx13("p", { className: "px-3 pb-1 text-xs font-medium tracking-wide text-muted-foreground uppercase", children: label }),
-    /* @__PURE__ */ jsx13("nav", { className: "flex flex-col gap-1", children })
+    label && /* @__PURE__ */ jsx14("p", { className: "px-3 pb-1 text-xs font-medium tracking-wide text-muted-foreground uppercase", children: label }),
+    /* @__PURE__ */ jsx14("nav", { className: "flex flex-col gap-1", children })
   ] });
 }
 
 // src/components/sidebar-shell.tsx
-import { jsx as jsx14, jsxs as jsxs8 } from "react/jsx-runtime";
+import { jsx as jsx15, jsxs as jsxs8 } from "react/jsx-runtime";
 function SidebarShell({ children, footer, className }) {
   return /* @__PURE__ */ jsxs8(
     "aside",
@@ -1357,8 +1392,8 @@ function SidebarShell({ children, footer, className }) {
         className
       ),
       children: [
-        /* @__PURE__ */ jsx14("div", { className: "flex-1 overflow-y-auto", children }),
-        footer && /* @__PURE__ */ jsx14("div", { className: "border-t border-sidebar-border", children: footer })
+        /* @__PURE__ */ jsx15("div", { className: "flex-1 overflow-y-auto", children }),
+        footer && /* @__PURE__ */ jsx15("div", { className: "border-t border-sidebar-border", children: footer })
       ]
     }
   );
@@ -1371,13 +1406,13 @@ import { LogOut } from "lucide-react";
 import * as React4 from "react";
 import { useTheme } from "next-themes";
 import { Moon, Sun } from "lucide-react";
-import { jsx as jsx15 } from "react/jsx-runtime";
+import { jsx as jsx16 } from "react/jsx-runtime";
 function ThemeToggle({ className }) {
   const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = React4.useState(false);
   React4.useEffect(() => setMounted(true), []);
   if (!mounted) {
-    return /* @__PURE__ */ jsx15(
+    return /* @__PURE__ */ jsx16(
       Button,
       {
         type: "button",
@@ -1386,12 +1421,12 @@ function ThemeToggle({ className }) {
         "aria-label": "Alternar tema",
         disabled: true,
         className,
-        children: /* @__PURE__ */ jsx15(Sun, { className: "size-4" })
+        children: /* @__PURE__ */ jsx16(Sun, { className: "size-4" })
       }
     );
   }
   const isDark = resolvedTheme === "dark";
-  return /* @__PURE__ */ jsx15(
+  return /* @__PURE__ */ jsx16(
     Button,
     {
       type: "button",
@@ -1400,29 +1435,29 @@ function ThemeToggle({ className }) {
       "aria-label": isDark ? "Mudar para modo claro" : "Mudar para modo escuro",
       onClick: () => setTheme(isDark ? "light" : "dark"),
       className,
-      children: isDark ? /* @__PURE__ */ jsx15(Sun, { className: "size-4" }) : /* @__PURE__ */ jsx15(Moon, { className: "size-4" })
+      children: isDark ? /* @__PURE__ */ jsx16(Sun, { className: "size-4" }) : /* @__PURE__ */ jsx16(Moon, { className: "size-4" })
     }
   );
 }
 
 // src/components/sidebar-user-footer.tsx
-import { Fragment as Fragment2, jsx as jsx16, jsxs as jsxs9 } from "react/jsx-runtime";
+import { Fragment as Fragment2, jsx as jsx17, jsxs as jsxs9 } from "react/jsx-runtime";
 function SidebarUserFooter({ email, name, role, onLogout, className }) {
   const displayName = name?.trim() || null;
   const initials = displayName ? displayName.split(/\s+/).slice(0, 2).map((part) => part[0]).join("").toUpperCase() : email ? email.slice(0, 2).toUpperCase() : "??";
   return /* @__PURE__ */ jsxs9("div", { className: cn("flex flex-col gap-1 px-2 py-2", className), children: [
     /* @__PURE__ */ jsxs9("div", { className: "flex items-center gap-2 rounded-md px-2 py-1.5", children: [
       email ? /* @__PURE__ */ jsxs9(Fragment2, { children: [
-        /* @__PURE__ */ jsx16("div", { className: "flex size-7 shrink-0 items-center justify-center rounded-full bg-sidebar-primary/15 text-xs font-semibold text-sidebar-primary", children: initials }),
+        /* @__PURE__ */ jsx17("div", { className: "flex size-7 shrink-0 items-center justify-center rounded-full bg-sidebar-primary/15 text-xs font-semibold text-sidebar-primary", children: initials }),
         /* @__PURE__ */ jsxs9("div", { className: "min-w-0 flex-1", children: [
           displayName ? /* @__PURE__ */ jsxs9(Fragment2, { children: [
-            /* @__PURE__ */ jsx16("p", { className: "truncate text-sm font-medium text-sidebar-foreground", children: displayName }),
-            /* @__PURE__ */ jsx16("p", { className: "truncate text-xs text-muted-foreground", title: email, children: email })
-          ] }) : /* @__PURE__ */ jsx16("p", { className: "truncate text-xs font-medium text-sidebar-foreground", children: email }),
-          role && /* @__PURE__ */ jsx16("p", { className: "text-xs capitalize text-muted-foreground", children: role })
+            /* @__PURE__ */ jsx17("p", { className: "truncate text-sm font-medium text-sidebar-foreground", children: displayName }),
+            /* @__PURE__ */ jsx17("p", { className: "truncate text-xs text-muted-foreground", title: email, children: email })
+          ] }) : /* @__PURE__ */ jsx17("p", { className: "truncate text-xs font-medium text-sidebar-foreground", children: email }),
+          role && /* @__PURE__ */ jsx17("p", { className: "text-xs capitalize text-muted-foreground", children: role })
         ] })
-      ] }) : /* @__PURE__ */ jsx16("div", { className: "flex-1" }),
-      /* @__PURE__ */ jsx16(ThemeToggle, {})
+      ] }) : /* @__PURE__ */ jsx17("div", { className: "flex-1" }),
+      /* @__PURE__ */ jsx17(ThemeToggle, {})
     ] }),
     /* @__PURE__ */ jsxs9(
       "button",
@@ -1431,8 +1466,8 @@ function SidebarUserFooter({ email, name, role, onLogout, className }) {
         onClick: onLogout,
         className: "flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus:outline-none",
         children: [
-          /* @__PURE__ */ jsx16(LogOut, { className: "size-4 shrink-0" }),
-          /* @__PURE__ */ jsx16("span", { children: "Sair" })
+          /* @__PURE__ */ jsx17(LogOut, { className: "size-4 shrink-0" }),
+          /* @__PURE__ */ jsx17("span", { children: "Sair" })
         ]
       }
     )
@@ -1440,9 +1475,9 @@ function SidebarUserFooter({ email, name, role, onLogout, className }) {
 }
 
 // src/components/skeleton.tsx
-import { jsx as jsx17 } from "react/jsx-runtime";
+import { jsx as jsx18 } from "react/jsx-runtime";
 function Skeleton({ className, ...props }) {
-  return /* @__PURE__ */ jsx17(
+  return /* @__PURE__ */ jsx18(
     "div",
     {
       "data-slot": "skeleton",
@@ -1456,20 +1491,20 @@ function Skeleton({ className, ...props }) {
 import { useTheme as useTheme2 } from "next-themes";
 import { Toaster as Sonner, toast } from "sonner";
 import { CircleCheckIcon, InfoIcon, TriangleAlertIcon, OctagonXIcon, Loader2Icon } from "lucide-react";
-import { jsx as jsx18 } from "react/jsx-runtime";
+import { jsx as jsx19 } from "react/jsx-runtime";
 var Toaster = ({ ...props }) => {
   const { theme = "system" } = useTheme2();
-  return /* @__PURE__ */ jsx18(
+  return /* @__PURE__ */ jsx19(
     Sonner,
     {
       theme,
       className: "toaster group",
       icons: {
-        success: /* @__PURE__ */ jsx18(CircleCheckIcon, { className: "size-4" }),
-        info: /* @__PURE__ */ jsx18(InfoIcon, { className: "size-4" }),
-        warning: /* @__PURE__ */ jsx18(TriangleAlertIcon, { className: "size-4" }),
-        error: /* @__PURE__ */ jsx18(OctagonXIcon, { className: "size-4" }),
-        loading: /* @__PURE__ */ jsx18(Loader2Icon, { className: "size-4 animate-spin" })
+        success: /* @__PURE__ */ jsx19(CircleCheckIcon, { className: "size-4" }),
+        info: /* @__PURE__ */ jsx19(InfoIcon, { className: "size-4" }),
+        warning: /* @__PURE__ */ jsx19(TriangleAlertIcon, { className: "size-4" }),
+        error: /* @__PURE__ */ jsx19(OctagonXIcon, { className: "size-4" }),
+        loading: /* @__PURE__ */ jsx19(Loader2Icon, { className: "size-4 animate-spin" })
       },
       style: {
         "--normal-bg": "var(--popover)",
@@ -1490,13 +1525,13 @@ var Toaster = ({ ...props }) => {
 // src/components/tabs.tsx
 import { Tabs as TabsPrimitive } from "@base-ui/react/tabs";
 import { cva as cva3 } from "class-variance-authority";
-import { jsx as jsx19 } from "react/jsx-runtime";
+import { jsx as jsx20 } from "react/jsx-runtime";
 function Tabs({
   className,
   orientation = "horizontal",
   ...props
 }) {
-  return /* @__PURE__ */ jsx19(
+  return /* @__PURE__ */ jsx20(
     TabsPrimitive.Root,
     {
       "data-slot": "tabs",
@@ -1528,7 +1563,7 @@ function TabsList({
   variant = "default",
   ...props
 }) {
-  return /* @__PURE__ */ jsx19(
+  return /* @__PURE__ */ jsx20(
     TabsPrimitive.List,
     {
       "data-slot": "tabs-list",
@@ -1539,7 +1574,7 @@ function TabsList({
   );
 }
 function TabsTrigger({ className, ...props }) {
-  return /* @__PURE__ */ jsx19(
+  return /* @__PURE__ */ jsx20(
     TabsPrimitive.Tab,
     {
       "data-slot": "tabs-trigger",
@@ -1555,7 +1590,7 @@ function TabsTrigger({ className, ...props }) {
   );
 }
 function TabsContent({ className, ...props }) {
-  return /* @__PURE__ */ jsx19(
+  return /* @__PURE__ */ jsx20(
     TabsPrimitive.Panel,
     {
       "data-slot": "tabs-content",
@@ -1566,9 +1601,9 @@ function TabsContent({ className, ...props }) {
 }
 
 // src/components/textarea.tsx
-import { jsx as jsx20 } from "react/jsx-runtime";
+import { jsx as jsx21 } from "react/jsx-runtime";
 function Textarea({ className, ...props }) {
-  return /* @__PURE__ */ jsx20(
+  return /* @__PURE__ */ jsx21(
     "textarea",
     {
       "data-slot": "textarea",
@@ -1583,9 +1618,9 @@ function Textarea({ className, ...props }) {
 
 // src/components/theme-provider.tsx
 import { ThemeProvider as NextThemesProvider } from "next-themes";
-import { jsx as jsx21 } from "react/jsx-runtime";
+import { jsx as jsx22 } from "react/jsx-runtime";
 function ThemeProvider({ children, ...props }) {
-  return /* @__PURE__ */ jsx21(NextThemesProvider, { attribute: "class", defaultTheme: "dark", enableSystem: false, ...props, children });
+  return /* @__PURE__ */ jsx22(NextThemesProvider, { attribute: "class", defaultTheme: "dark", enableSystem: false, ...props, children });
 }
 export {
   AppSwitcher,
@@ -1619,6 +1654,8 @@ export {
   Popover,
   PopoverContent,
   PopoverTrigger,
+  RadioGroup,
+  RadioGroupItem,
   Select,
   SelectContent,
   SelectGroup,
